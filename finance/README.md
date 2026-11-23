@@ -16,6 +16,8 @@ April–March.
 | `heath-costs.csv` | Hampstead Heath-wide staff costs: salaries, NI, pension, totals and average headcount from the annual accounts (2017/18–2025/26), plus Direct/Indirect Employees budgets, projections and actuals from revenue reports |
 | `endowment.csv` | Hampstead Heath Trust Fund endowment value, investment income, gains and the permitted contribution to running costs (2021/22–2026/27) |
 | `cwp.csv` | Cyclical Works Programme project lists: 2020/21 actual list, 2021/22 deferred and reserve lists, 2026/27 project list (from `scripts/extract-cwp.py`; notes in [cwp.md](cwp.md)) |
+| `city-contribution.csv` | City's Cash / City's Estate funding of Hampstead Heath: amounts received (accounts 2016/17–2025/26), Total Net Expenditure budgets and outturns, the 2026/27 grant and its reconciliation, one-off NECR allocations, and City's Estate by-committee figures, with the exact wording and fund name each paper uses (notes in [funding-model.md](funding-model.md)) |
+| `external-grants.csv` | External grants, donations and crowdfunding (cricket boards, CIL, City Bridge Trust, ponds donations, Heath Hands, HW&QP), plus internal City funding of the athletics track for comparison (`funder_type` = `City internal`) |
 | `swim-counts.csv` | Swims per year at the Ponds and Lido, where reported (used for cost and income per swim) |
 | `swimming-maintenance.csv` | Cyclical Works Programme (CWP) items for Lido and bathing pond buildings, and maintenance cited in outturn reports |
 
@@ -64,6 +66,19 @@ Direct Employees actuals within about £25k.
   "Employee Costs" for the Ponds and Lido. The reviews don't define the term.
   They describe permanent, fixed-term and casual lifeguards and stewards, so the
   figures are assumed to cover all of them, but this isn't confirmed.
+
+## `city-contribution.csv` columns
+
+| Column | Meaning |
+| --- | --- |
+| `scope` | `Hampstead Heath charity`, `HH+HW+QP committee` (pre-2025 budget/outturn tables and City's Estate by-committee tables include Highgate Wood and Queen's Park) or `Natural Environment charities` |
+| `measure` | `contribution_received` (accounts), `total_net_expenditure`, `net_expenditure_incl_cwp`, `city_estate_net_expenditure`, `grant_total`, `core_grant_local_risk`, `additional_grant_*`, `grant_movement` (Appendix 2 reconciliation rows; signed, they sum to the 2026/27 grant), one-off allocations |
+| `figure` | `original_budget`, `latest_budget`, `projected_outturn`, `final_budget`, `outturn`, `actual`, `accounts_actual`, `accounts_draft`, `proposed`, `allocated` |
+| `wording` | The paper's own label or sentence for the figure |
+| `fund_source` | Fund named in that paper (`City's Cash`, `City's Estate`), blank if none |
+| `committee` | Folder under `col-pdfs/` holding `source` (`hhhwqp` or `finance`) |
+
+Budget tables in £000 are converted to pounds; brackets (net expenditure) are dropped.
 
 ## Known contradictions and gaps
 
