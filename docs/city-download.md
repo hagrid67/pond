@@ -44,6 +44,17 @@ Committee** (ModernGov `CommitteeId=250`, abbreviated HHHWQP).
 | `finance` | 145 | Finance Committee |
 | `ras` | 396 | Resource Allocation Sub (Policy and Resources) Committee |
 
+Downloaded so far:
+
+| Folder | Committee | Years | Files |
+| --- | --- | --- | ---: |
+| `col-pdfs/hhhwqp/` | Hampstead Heath, Highgate Wood and Queen's Park | 2019–2026 | ~1,000 |
+| `col-pdfs/finance/` | Finance Committee | 2025–2026 (15 meetings, 217 MB) | 265 |
+
+Finance Committee items on the Natural Environment Charities Review and the Grant
+Funding Model (e.g. 13 Jan 2026 "Grant Funding Model Principles Proposal") are
+non-public, so only their titles appear in the public papers.
+
 Other IDs are shown in the `mgCommitteeDetails.aspx?ID=...` links on the
 [committee list](https://democracy.cityoflondon.gov.uk/mgListCommittees.aspx).
 

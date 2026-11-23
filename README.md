@@ -154,7 +154,8 @@ Committee into a folder per meeting, e.g. `col-pdfs/hhhwqp/2026-0203/` holding
 ./ve312pond/bin/python scripts/city-download.py --years 2026
 ```
 
-See [docs/city-download.md](docs/city-download.md) for options and details.
+Finance Committee papers for 2025–2026 are in `col-pdfs/finance/`
+(`--committee finance --years 2025-2026`). See [docs/city-download.md](docs/city-download.md) for options and details.
 
 Search the downloaded packs for budget tables, swimming income and other topics
 (regex based; page text is cached under `col-pdfs/<committee>/text/`). Add
