@@ -246,7 +246,8 @@ only the shared `--figsize`, `--output` and `--show` options (`costs` and
 - **Bars:** the amount received from the City each year, from the Hampstead Heath
   accounts (`contribution_received` rows in `finance/city-contribution.csv`).
   Light blue means City's Cash, dark blue City's Estate (the same fund renamed,
-  marked at 2023/24). Hatched years include capital or cyclical works funding.
+  marked at 2023/24). Hatched segments show CWP outturn and capital additions;
+  "other" is the remainder.
 - **2026/27:** the budgeted grant under the Grant Funding Model, stacked as Core
   Grant (Local Risk) and the two Additional Grants.
 - **Red markers:** Hampstead Heath-only original budget and outturn Total Net

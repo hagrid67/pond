@@ -102,10 +102,11 @@ def test_cwp_sites_and_published_total() -> None:
 
 
 def test_contribution_series_uses_heath_only_rows_and_sums_grant() -> None:
-    received, grant, markers = city_chart.contribution_series(
+    received, grant, markers, spend = city_chart.contribution_series(
         city_chart.read_rows(city_chart.FINANCE_DIR / 'city-contribution.csv'))
     assert received['2022/23'] == (4841585, "City's Cash", False)
     assert received['2023/24'][1] == "City's Estate"
     assert received['2025/26'][2] is True
     assert sum(grant.values()) == 5478000
     assert markers['original_budget']['2024/25'] == 3490000
+    assert spend['2023/24'] == {'cwp_expenditure': 699000, 'capital_additions': 3233214}

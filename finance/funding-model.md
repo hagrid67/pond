@@ -66,6 +66,26 @@ The Finance Committee's City's Estate tables give committee-wide (HH+HW+QP)
 figures: 2024/25 budget £6.9m, outturn £8.7m; 2025/26 budget £9.3m–£10.3m,
 outturn £10.4m; 2026/27 original £8.4m.
 
+### How much of the contribution was capital and cyclical works
+
+£m. CWP outturn comes from the revenue outturn reports; until 2023/24 it covers
+the whole committee (HH+HW+QP), so it slightly overstates the Heath. Capital
+additions come from the tangible fixed assets note in the accounts. "Other" is
+the remainder, roughly the running-cost subsidy.
+
+| Year | Received | CWP | Capital additions | Other |
+| --- | ---: | ---: | ---: | ---: |
+| 2022/23 | 4.84 | 0.73 | 0.06 | 4.05 |
+| 2023/24 | 8.59 | 0.70 | 3.23 (athletics track, swimming facilities, Mixed Pond rewire, vehicles) | 4.66 |
+| 2024/25 | 6.23 | 1.71 | 0.39 | 4.14 |
+| 2025/26 | 8.25 | 3.57 (original budget 1.71; backlog incl. cottages and toilets) + 0.36 reactive repairs | 0.24 | 4.44 |
+
+In 2023/24 the extra was capital: £3.23m of additions, of which about £0.32m
+was paid from the Heath's own local risk budget for the track. In 2025/26 the
+extra was cyclical works: CWP spending doubled from the £1.71m original budget
+to £3.57m. Capital additions don't necessarily fall in the year the City paid
+for them, so the split is approximate.
+
 ## Wording used for the City's money
 
 | Period | Wording | Where |
