@@ -239,3 +239,17 @@ only the shared `--figsize`, `--output` and `--show` options (`costs` and
 - **Other years:** `--cwp-year 2020/21` charts the 2020/21 actual list. The 2021/22
   lists are deferred/reserve lists, so they aren't charted.
 - **Notes:** see [finance/cwp.md](../finance/cwp.md).
+
+### City contribution (`--chart contribution`)
+
+- **Output:** `charts/city-contribution.png`.
+- **Bars:** the amount received from the City each year, from the Hampstead Heath
+  accounts (`contribution_received` rows in `finance/city-contribution.csv`).
+  Light blue means City's Cash, dark blue City's Estate (the same fund renamed,
+  marked at 2023/24). Hatched years include capital or cyclical works funding.
+- **2026/27:** the budgeted grant under the Grant Funding Model, stacked as Core
+  Grant (Local Risk) and the two Additional Grants.
+- **Red markers:** Hampstead Heath-only original budget and outturn Total Net
+  Expenditure. Committee-wide figures (which include Highgate Wood and Queen's
+  Park) are left out.
+- **Notes:** see [finance/funding-model.md](../finance/funding-model.md).

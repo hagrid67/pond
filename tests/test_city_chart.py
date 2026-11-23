@@ -99,3 +99,13 @@ def test_cwp_sites_and_published_total() -> None:
     items = city_chart.cwp_items(city_chart.read_rows(city_chart.FINANCE_DIR / 'cwp.csv'), '2026/27')
     assert sum(item['value'] for item in items) == 1_510_000
     assert sum(item['value'] for item in items if item['site'] == 'Lido') == 510_000
+
+
+def test_contribution_series_uses_heath_only_rows_and_sums_grant() -> None:
+    received, grant, markers = city_chart.contribution_series(
+        city_chart.read_rows(city_chart.FINANCE_DIR / 'city-contribution.csv'))
+    assert received['2022/23'] == (4841585, "City's Cash", False)
+    assert received['2023/24'][1] == "City's Estate"
+    assert received['2025/26'][2] is True
+    assert sum(grant.values()) == 5478000
+    assert markers['original_budget']['2024/25'] == 3490000

@@ -9,6 +9,7 @@ fiscal year, from finance/swimming-income.csv, flagging contradictory restatemen
 --chart maintenance: cyclical works for swimming buildings, 2021/22 deferred/reserve lists vs 2026/27 list.
 --chart staff: Heath staff costs (salaries, NI, pension) with swimming staff costs and an estimate.
 --chart cwp: Cyclical Works Programme list by site, with a project breakdown pie for each site.
+--chart contribution: City's Cash / City's Estate funding of the Hampstead Heath charity by year.
 
 Sankey data: 2025/26 projected outturn from the Hampstead Heath Operating Budget table
 (Finance Progress Report Q3, Appendix 1), page 147 of the HHHWQP Committee
@@ -46,11 +47,12 @@ CHART_OUTPUTS = {
     'maintenance': 'swimming-maintenance.png',
     'staff': 'heath-staff-costs.png',
     'cwp': 'cwp-2026-27.png',
+    'contribution': 'city-contribution.png',
 }
 DEFAULT_FIGSIZES = {
     'sankey': (18.0, 10.0), 'income': (14.0, 13.0), 'costs': (14.0, 10.0), 'per-swim': (12.0, 9.0),
     'capital': (14.0, 10.0), 'maintenance': (12.0, 6.5), 'staff': (14.0, 8.0),
-    'cwp': (22.0, 15.0),
+    'cwp': (22.0, 15.0), 'contribution': (14.0, 8.0),
 }
 SOURCE_NOTE = (
     'Source: City of London, Hampstead Heath, Highgate Wood & Queen\'s Park Committee, 3 Feb 2026 — '
@@ -1184,6 +1186,98 @@ def parse_figsize(value: str) -> tuple[float, float]:
     return width, height
 
 
+# --- City contribution (--chart contribution) -------------------------------------------------
+
+HH_SCOPE = 'Hampstead Heath charity'
+# Years whose accounts contribution includes capital / cyclical works funding (see funding-model.md).
+CONTRIBUTION_CAPITAL_YEARS = {'2016/17': 'probably incl. capital', '2023/24': 'incl. capital projects',
+                              '2025/26': 'incl. cyclical works'}
+FUND_COLORS = {"City's Cash": '#9ecae1', "City's Estate": '#3182bd'}
+GRANT_PARTS = (('core_grant_local_risk', '2026/27 Core Grant (Local Risk)', '#006d2c'),
+               ('additional_grant_city_surveyor', '2026/27 Additional Grant: City Surveyor works', '#41ab5d'),
+               ('additional_grant_recharges', '2026/27 Additional Grant: recharges & support', '#a1d99b'))
+
+
+def contribution_series(rows):
+    """Per-year accounts contribution (with fund), 2026/27 grant parts, and HH-only net expenditure markers."""
+    received, grant, markers = {}, {}, {}
+    for r in rows:
+        if r['scope'] != HH_SCOPE:
+            continue
+        value = int(r['value_gbp'])
+        if r['measure'] == 'contribution_received':
+            fund = "City's Estate" if "Estate" in r['fund_source'] else "City's Cash"
+            received[r['fiscal_year']] = (value, fund, r['figure'] == 'accounts_draft')
+        elif r['measure'] in dict((m, 0) for m, _, _ in GRANT_PARTS) and r['figure'] == 'original_budget':
+            grant[r['measure']] = value
+        elif r['measure'] == 'total_net_expenditure' and r['figure'] in ('original_budget', 'outturn'):
+            markers.setdefault(r['figure'], {})[r['fiscal_year']] = value
+    return received, grant, markers
+
+
+def draw_contribution(rows, figsize) -> plt.Figure:
+    received, grant, markers = contribution_series(rows)
+    years = sorted(received) + ['2026/27']
+    x = {y: i for i, y in enumerate(years)}
+    fig, ax = plt.subplots(figsize=figsize)
+    for year, (value, fund, draft) in sorted(received.items()):
+        hatch = '//' if year in CONTRIBUTION_CAPITAL_YEARS else None
+        ax.bar(x[year], value / 1e6, 0.7, color=FUND_COLORS[fund], hatch=hatch, edgecolor='#555555', lw=0.6)
+        label = f'£{value / 1e6:.2f}m' + (' (draft)' if draft else '')
+        ax.text(x[year], value / 1e6 + 0.12, label, ha='center', va='bottom', fontsize=10, fontweight='bold')
+        if year in CONTRIBUTION_CAPITAL_YEARS:
+            ax.text(x[year], value / 1e6 / 2, CONTRIBUTION_CAPITAL_YEARS[year].replace(' ', '\n', 1),
+                    ha='center', va='center', fontsize=8.5, bbox=dict(fc='white', ec='none', alpha=0.85))
+    bottom = 0.0
+    for measure, label, color in GRANT_PARTS:
+        value = grant.get(measure, 0) / 1e6
+        ax.bar(x['2026/27'], value, 0.7, bottom=bottom, color=color, edgecolor='#555555', lw=0.6, label=label)
+        ax.text(x['2026/27'], bottom + value / 2, f'£{value:.2f}m', ha='center', va='center', fontsize=8.5,
+                color='white' if color == '#006d2c' else 'black')
+        bottom += value
+    ax.text(x['2026/27'], bottom + 0.12, f'£{bottom:.2f}m grant\n(budget)', ha='center', va='bottom',
+            fontsize=10, fontweight='bold')
+    for figure, marker, label in (('original_budget', 'v', 'Original budget, Total Net Expenditure (HH only)'),
+                                  ('outturn', 'o', 'Outturn, Total Net Expenditure (HH only)')):
+        pts = sorted((x[y], v / 1e6) for y, v in markers.get(figure, {}).items() if y in x)
+        if pts:
+            ax.plot(*zip(*pts), marker, color='#d62728', ms=9, ls='none', label=label, zorder=5)
+    for fund, color in FUND_COLORS.items():
+        ax.bar(0, 0, color=color, edgecolor='#555555', label=f'Received from {fund} (annual accounts)')
+    ax.bar(0, 0, color='white', hatch='//', edgecolor='#555555', label='Includes capital / cyclical works funding')
+    top = max(v for v, _, _ in received.values()) / 1e6
+    rename = x['2023/24'] - 0.5
+    ax.axvline(rename, color='#555555', ls='--', lw=1)
+    ax.annotate("City's Cash renamed\nCity's Estate\n(first used in 2023/24 accounts)", (rename, top * 1.02),
+                xytext=(-12, 0), textcoords='offset points', ha='right', va='top', fontsize=9.5)
+    gfm = x['2026/27'] - 0.5
+    ax.axvline(gfm, color='#d62728', ls='--', lw=1)
+    ax.annotate('Deficit funding ends;\nGrant Funding Model\nfrom April 2026', (gfm, top * 1.02),
+                xytext=(-12, 0), textcoords='offset points', ha='right', va='top', fontsize=9.5,
+                color='#d62728')
+    ax.set_xticks(range(len(years)), years)
+    ax.set_xlim(-0.6, len(years) - 0.4)
+    ax.set_ylim(0, top * 1.42)
+    ax.set_ylabel('£ million')
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'£{v:.0f}m'))
+    ax.grid(axis='y', alpha=0.3)
+    ax.spines[['top', 'right']].set_visible(False)
+    ax.set_title("City of London funding of the Hampstead Heath charity, 2016/17–2026/27", fontsize=15,
+                 fontweight='bold')
+    handles, labels = ax.get_legend_handles_labels()
+    order = [labels.index(lab) for lab in labels if lab.startswith('Received') or lab.startswith('Includes')]
+    order += [i for i in range(len(labels)) if i not in order]
+    ax.legend([handles[i] for i in order], [labels[i] for i in order], loc='upper center', fontsize=9.5,
+              frameon=False, ncol=3)
+    fig.text(0.01, 0.01, FINANCE_NOTE + ' Bars: "received from the City of London Corporation\'s City\'s Cash/'
+             'Estate as a contribution towards the running costs of the charity"\n(2016/17–2019/20: "grants from '
+             'City of London Corporation"). Until 2025/26 the City met the deficit; 2026/27 is the fixed grant '
+             'from City\'s Estate (budget). Data and notes: finance/city-contribution.csv, finance/funding-model.md.',
+             fontsize=8, va='bottom')
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    return fig
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--chart', choices=('sankey', *CHART_OUTPUTS), default='sankey',
@@ -1225,6 +1319,8 @@ def main() -> None:
                          figsize)
     elif args.chart == 'cwp':
         fig = draw_cwp(read_rows(FINANCE_DIR / 'cwp.csv'), args.cwp_year, figsize)
+    elif args.chart == 'contribution':
+        fig = draw_contribution(read_rows(FINANCE_DIR / 'city-contribution.csv'), figsize)
     elif args.chart == 'maintenance':
         fig = draw_maintenance(read_rows(FINANCE_DIR / 'swimming-maintenance.csv'), figsize)
     else:
