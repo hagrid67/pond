@@ -254,3 +254,12 @@ only the shared `--figsize`, `--output` and `--show` options (`costs` and
   Expenditure. Committee-wide figures (which include Highgate Wood and Queen's
   Park) are left out.
 - **Notes:** see [finance/funding-model.md](../finance/funding-model.md).
+
+### Ponds Project dams (`--chart dams`)
+
+- **Output:** `charts/ponds-project-dams.png`, from `finance/dams-project.csv`.
+- **Top panel:** the approved budget as a step line (2011 envelope £15.2m ±20% shaded),
+  cost estimates, spend-to-date points from project reports, and cumulative
+  capitalised spend from the accounts at each 31 March.
+- **Bottom panel:** the City contribution 2012/13–2017/18, with the dam works capital
+  additions hatched.

@@ -110,3 +110,12 @@ def test_contribution_series_uses_heath_only_rows_and_sums_grant() -> None:
     assert sum(grant.values()) == 5478000
     assert markers['original_budget']['2024/25'] == 3490000
     assert spend['2023/24'] == {'cwp_expenditure': 699000, 'capital_additions': 3233214}
+
+
+def test_dams_series_totals_capitalised_ponds_project_spend() -> None:
+    budgets, estimates, spent, additions, contribution, wip = city_chart.dams_series(
+        city_chart.read_rows(city_chart.FINANCE_DIR / 'dams-project.csv'))
+    assert [v for _, v in budgets] == [15200000, 18540000, 21161334]
+    assert additions['2016/17'] == 6781793
+    assert wip + sum(additions.values()) == 19743363
+    assert contribution['2015/16'] == 14844061

@@ -1,7 +1,7 @@
 # Swimming finance data (Hampstead Heath Ponds and Lido)
 
 Figures transcribed from Hampstead Heath, Highgate Wood and Queen's Park Committee
-papers, 2019–2026. The PDFs are downloaded with
+papers, 2014–2026. The PDFs are downloaded with
 [`city-download.py`](../docs/city-download.md) and searched with
 [`city-scan.py`](../docs/city-scan.md). Every row cites its source PDF (`source`,
 relative to `col-pdfs/hhhwqp/`; `index.csv` there gives the URL) and page. Values
@@ -18,6 +18,7 @@ April–March.
 | `cwp.csv` | Cyclical Works Programme project lists: 2020/21 actual list, 2021/22 deferred and reserve lists, 2026/27 project list (from `scripts/extract-cwp.py`; notes in [cwp.md](cwp.md)) |
 | `city-contribution.csv` | City's Cash / City's Estate funding of Hampstead Heath: amounts received (accounts 2016/17–2025/26), Total Net Expenditure budgets and outturns, the 2026/27 grant and its reconciliation, one-off NECR allocations, and City's Estate by-committee figures, with the exact wording and fund name each paper uses (notes in [funding-model.md](funding-model.md)) |
 | `external-grants.csv` | External grants, donations and crowdfunding (cricket boards, CIL, City Bridge Trust, ponds donations, Heath Hands, HW&QP), plus internal City funding of the athletics track for comparison (`funder_type` = `City internal`) |
+| `dams-project.csv` | Hampstead Heath Ponds Project (dam safety works under the Reservoirs Act 1975 / Flood and Water Management Act 2010, 2013–2017): approved budgets, cost estimates, spend to date, capitalised additions from the accounts and the City contribution in those years (`as_at` = month of the figure) |
 | `swim-counts.csv` | Swims per year at the Ponds and Lido, where reported (used for cost and income per swim) |
 | `swimming-maintenance.csv` | Cyclical Works Programme (CWP) items for Lido and bathing pond buildings, and maintenance cited in outturn reports |
 
@@ -79,6 +80,19 @@ Direct Employees actuals within about £25k.
 | `committee` | Folder under `col-pdfs/` holding `source` (`hhhwqp` or `finance`) |
 
 Budget tables in £000 are converted to pounds; brackets (net expenditure) are dropped.
+
+## Ponds Project (dams) notes
+
+- **Budget history:** £15.2m ±20% at 2010 prices (Court of Common Council, July 2011);
+  estimate £21.2m at Gateway 5 (Jan 2015), when the allocation was £18.54m and a
+  further £2.66m was requested; revised budget £21,161,334 (Sep 2015).
+- **Spend:** the accounts capitalise £19.74m by March 2017 (including £0.54m work in
+  progress at April 2013, assumed to be the project). Works started on site 13 April
+  2015 and finished 12 October 2016.
+- **Final cost:** the Gateway 7 closure report (Sept 2018) was considered in the
+  non-public part of the meeting, so no final cost is published in these papers.
+  Staff and other revenue costs (e.g. the £144k Ponds Project education programme)
+  are not in the capitalised figure.
 
 ## Known contradictions and gaps
 

@@ -10,6 +10,7 @@ fiscal year, from finance/swimming-income.csv, flagging contradictory restatemen
 --chart staff: Heath staff costs (salaries, NI, pension) with swimming staff costs and an estimate.
 --chart cwp: Cyclical Works Programme list by site, with a project breakdown pie for each site.
 --chart contribution: City's Cash / City's Estate funding of the Hampstead Heath charity by year.
+--chart dams: Hampstead Heath Ponds Project (dam safety works, 2013-2017): budget history and spend.
 
 Sankey data: 2025/26 projected outturn from the Hampstead Heath Operating Budget table
 (Finance Progress Report Q3, Appendix 1), page 147 of the HHHWQP Committee
@@ -48,11 +49,12 @@ CHART_OUTPUTS = {
     'staff': 'heath-staff-costs.png',
     'cwp': 'cwp-2026-27.png',
     'contribution': 'city-contribution.png',
+    'dams': 'ponds-project-dams.png',
 }
 DEFAULT_FIGSIZES = {
     'sankey': (18.0, 10.0), 'income': (14.0, 13.0), 'costs': (14.0, 10.0), 'per-swim': (12.0, 9.0),
     'capital': (14.0, 10.0), 'maintenance': (12.0, 6.5), 'staff': (14.0, 8.0),
-    'cwp': (22.0, 15.0), 'contribution': (14.0, 8.0),
+    'cwp': (22.0, 15.0), 'contribution': (14.0, 8.0), 'dams': (14.0, 11.0),
 }
 SOURCE_NOTE = (
     'Source: City of London, Hampstead Heath, Highgate Wood & Queen\'s Park Committee, 3 Feb 2026 — '
@@ -1193,7 +1195,7 @@ HH_SCOPE = 'Hampstead Heath charity'
 # are committee-wide (incl. Highgate Wood & Queen's Park), so they are drawn but slightly overstate the Heath.
 SPEND_PARTS = (('cwp_expenditure', 'of which Cyclical Works Programme (outturn)', '//'),
                ('capital_additions', 'of which capital additions (fixed assets, accounts)', 'xx'))
-UNSPLIT_NOTE = {'2016/17': 'no breakdown;\nprobably incl.\ncapital'}
+UNSPLIT_NOTE: dict[str, str] = {}
 FUND_COLORS = {"City's Cash": '#9ecae1', "City's Estate": '#3182bd'}
 GRANT_PARTS = (('core_grant_local_risk', '2026/27 Core Grant (Local Risk)', '#006d2c'),
                ('additional_grant_city_surveyor', '2026/27 Additional Grant: City Surveyor works', '#41ab5d'),
@@ -1281,10 +1283,10 @@ def draw_contribution(rows, figsize) -> plt.Figure:
     ax.set_xlim(-0.6, len(years) - 0.4)
     ax.set_ylim(0, top * 1.42)
     ax.set_ylabel('£ million')
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'£{v:.0f}m'))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'£{v:g}m'))
     ax.grid(axis='y', alpha=0.3)
     ax.spines[['top', 'right']].set_visible(False)
-    ax.set_title("City of London funding of the Hampstead Heath charity, 2016/17–2026/27", fontsize=15,
+    ax.set_title(f"City of London funding of the Hampstead Heath charity, {years[0]}–{years[-1]}", fontsize=15,
                  fontweight='bold')
     handles, labels = ax.get_legend_handles_labels()
     order = [labels.index(lab) for lab in labels if lab.startswith('Received') or lab.startswith('of which')]
@@ -1292,13 +1294,130 @@ def draw_contribution(rows, figsize) -> plt.Figure:
     ax.legend([handles[i] for i in order], [labels[i] for i in order], loc='upper center', fontsize=9.5,
               frameon=False, ncol=3)
     fig.text(0.01, 0.01, FINANCE_NOTE + ' Bars: "received from the City of London Corporation\'s City\'s Cash/'
-             'Estate as a contribution towards the running costs of the charity"\n(2016/17–2019/20: "grants from '
+             'Estate as a contribution towards the running costs of the charity"\n(2017/18–2019/20: "grants from '
              'City of London Corporation"). Until 2025/26 the City met the deficit; 2026/27 is the fixed grant '
              'from City\'s Estate (budget).\nHatched: CWP outturn from the revenue outturn reports (to 2023/24 '
              'committee-wide, incl. Highgate Wood & Queen\'s Park) and capital additions from the accounts\' fixed '
-             'asset note; "other" is the remainder (running costs). Data: finance/city-contribution.csv.',
+             'asset note (2013/14–2016/17: Ponds Project dam works); "other" is the remainder. Data: '
+             'finance/city-contribution.csv.',
              fontsize=8, va='bottom')
     fig.tight_layout(rect=(0, 0.075, 1, 1))
+    return fig
+
+
+# --- Ponds Project / dams (--chart dams) --------------------------------------------------------
+
+def dams_series(rows):
+    """Budget/estimate history, spend-to-date points, and per-year capital additions and City contribution."""
+    budgets, estimates, spent, additions, contribution, wip_opening = [], [], [], {}, {}, 0
+    for r in rows:
+        value, m = int(r['value_gbp']), r['measure']
+        if m == 'approved_budget':
+            budgets.append((r['as_at'], value))
+        elif m == 'estimated_cost':
+            estimates.append((r['as_at'], value))
+        elif m in ('spent_to_date', 'fees_spent_to_date'):
+            spent.append((r['as_at'], value, m))
+        elif m.startswith('capital_additions'):
+            additions[r['fiscal_year']] = additions.get(r['fiscal_year'], 0) + value
+        elif m == 'capital_wip_opening':
+            wip_opening = value
+        elif m == 'city_contribution':
+            contribution[r['fiscal_year']] = value
+    return sorted(budgets), sorted(estimates), sorted(spent), additions, contribution, wip_opening
+
+
+def _month(as_at: str) -> float:
+    year, month = as_at.split('-')
+    return int(year) + (int(month) - 0.5) / 12
+
+
+def draw_dams(rows, figsize) -> plt.Figure:
+    budgets, estimates, spent, additions, contribution, wip_opening = dams_series(rows)
+    fig, (top, bottom) = plt.subplots(2, 1, figsize=figsize, gridspec_kw={'height_ratios': (1.1, 1)})
+
+    # Top: budget and estimate history against cumulative capitalised spend (at 31 March each year).
+    end = 2018.0
+    first = _month(budgets[0][0])
+    top.axhspan(0, 0, alpha=0)
+    top.fill_between([first, end], 15.2 * 0.8, 15.2 * 1.2, color='#fdd0a2', alpha=0.5,
+                     label='2011 envelope £15.2m ±20% (2010 prices)')
+    xs = [_month(a) for a, _ in budgets] + [end]
+    ys = [v / 1e6 for _, v in budgets]
+    top.step(xs, ys + [ys[-1]], where='post', color='#d94801', lw=2.5, label='Approved budget')
+    for a, v in budgets:
+        offset = (6, -16) if a == '2015-01' else (4, 5)
+        top.annotate(f'£{v / 1e6:.2f}m', (_month(a), v / 1e6), xytext=offset, textcoords='offset points',
+                     fontsize=9.5, color='#d94801', fontweight='bold')
+    for a, v in estimates:
+        top.plot(_month(a), v / 1e6, 'D', color='#7f2704', ms=8, zorder=5)
+        offset, ha = ((-10, -4), 'right') if v > 20e6 else ((8, -26), 'left')
+        top.annotate(f'estimate £{v / 1e6:.2f}m ({a})', (_month(a), v / 1e6), xytext=offset, ha=ha,
+                     textcoords='offset points', fontsize=9, color='#7f2704')
+    top.plot([], [], 'D', color='#7f2704', label='Estimated total cost (issue report / Gateway 5)')
+    cum, pts = wip_opening, [(2013 + 3 / 12, wip_opening / 1e6)]
+    for fy in sorted(additions):
+        cum += additions[fy]
+        pts.append((int(fy[:4]) + 1 + 3 / 12, cum / 1e6))
+    top.plot(*zip(*pts), '-o', color='#2171b5', lw=2.5, ms=7, label='Cumulative capitalised spend (accounts, 31 Mar)')
+    top.annotate(f'£{cum / 1e6:.2f}m capitalised\nby March 2017', pts[-1], xytext=(10, -8), textcoords='offset points',
+                 fontsize=9.5, color='#2171b5', fontweight='bold')
+    for a, v, m in spent:
+        top.plot(_month(a), v / 1e6, 's', color='#6baed6', ms=8, zorder=5)
+        top.annotate(f'£{v / 1e6:.2f}m {"fees " if m.startswith("fees") else ""}spent to date ({a})',
+                     (_month(a), v / 1e6), xytext=(-10, 8), ha='right', textcoords='offset points', fontsize=9,
+                     color='#2171b5')
+    top.plot([], [], 's', color='#6baed6', label='Spent to date (project reports)')
+    for x, text in ((2015 + 3.5 / 12, 'Works start on site\n13 Apr 2015'), (2016 + 9.5 / 12, 'Completed\n12 Oct 2016')):
+        top.axvline(x, color='#555555', ls=':', lw=1.2)
+        top.text(x - 0.02, 6, text, rotation=90, ha='right', va='bottom', fontsize=9, color='#555555')
+    top.set_xlim(first - 0.2, end)
+    top.set_ylim(0, 25)
+    top.set_ylabel('£ million')
+    top.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'£{v:g}m'))
+    top.grid(alpha=0.3)
+    top.spines[['top', 'right']].set_visible(False)
+    top.legend(loc='upper left', fontsize=9, frameon=False)
+    top.set_title('Budget and cost estimates vs capitalised spend', fontsize=12, loc='left')
+
+    # Bottom: City contribution per year with the capital (dam works) part hatched.
+    years = sorted(contribution)
+    for i, fy in enumerate(years):
+        total = contribution[fy] / 1e6
+        cap = additions.get(fy, 0) / 1e6
+        bottom.bar(i, total - cap, 0.65, color='#9ecae1', edgecolor='#555555', lw=0.6)
+        if cap:
+            bottom.bar(i, cap, 0.65, bottom=total - cap, color='white', hatch='xx', edgecolor='#2171b5', lw=0)
+            if cap < 1.5:
+                bottom.annotate(f'£{cap:.2f}m dams', (i + 0.33, total - cap / 2), xytext=(6, 0),
+                                textcoords='offset points', va='center', fontsize=9)
+            bottom.bar(i, cap, 0.65, bottom=total - cap, fill=False, edgecolor='#555555', lw=0.6)
+            if cap >= 1.5:
+                bottom.text(i, total - cap / 2, f'£{cap:.2f}m\ndams', ha='center', va='center', fontsize=9,
+                            bbox=dict(fc='white', ec='none', alpha=0.85, pad=1))
+            bottom.text(i, (total - cap) / 2, f'£{total - cap:.2f}m\nother', ha='center', va='center', fontsize=9)
+        bottom.text(i, total + 0.2, f'£{total:.2f}m', ha='center', va='bottom', fontsize=10, fontweight='bold')
+    bottom.bar(0, 0, color='#9ecae1', edgecolor='#555555', label="City's Cash contribution (annual accounts)")
+    bottom.bar(0, 0, color='white', hatch='xx', edgecolor='#2171b5',
+               label='of which Ponds Project capital additions (fixed assets note)')
+    bottom.set_xticks(range(len(years)), years)
+    bottom.set_ylim(0, max(contribution.values()) / 1e6 * 1.2)
+    bottom.set_ylabel('£ million')
+    bottom.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'£{v:g}m'))
+    bottom.grid(axis='y', alpha=0.3)
+    bottom.spines[['top', 'right']].set_visible(False)
+    bottom.legend(loc='upper left', fontsize=9, frameon=False)
+    bottom.set_title('City contribution to Hampstead Heath, with the dam works capitalised each year',
+                     fontsize=12, loc='left')
+
+    fig.suptitle('Hampstead Heath Ponds Project: dam safety works under the Reservoirs Act 1975 / '
+                 'Flood and Water Management Act 2010', fontsize=14, fontweight='bold')
+    fig.text(0.01, 0.01, FINANCE_NOTE + ' Data: finance/dams-project.csv. Capitalised spend includes £0.54m '
+             'work in progress at 1 Apr 2013 (assumed Ponds Project) and the 2016/17 buildings addition (Ladies\' Pond '
+             'changing facility).\nThe final cost was reported in a non-public Gateway 7 report (Sept 2018), so the '
+             'published figures stop at March 2017; staff and other revenue costs are not capitalised.',
+             fontsize=8, va='bottom')
+    fig.tight_layout(rect=(0, 0.05, 1, 0.96))
     return fig
 
 
@@ -1343,6 +1462,8 @@ def main() -> None:
                          figsize)
     elif args.chart == 'cwp':
         fig = draw_cwp(read_rows(FINANCE_DIR / 'cwp.csv'), args.cwp_year, figsize)
+    elif args.chart == 'dams':
+        fig = draw_dams(read_rows(FINANCE_DIR / 'dams-project.csv'), figsize)
     elif args.chart == 'contribution':
         fig = draw_contribution(read_rows(FINANCE_DIR / 'city-contribution.csv'), figsize)
     elif args.chart == 'maintenance':

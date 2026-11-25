@@ -48,7 +48,7 @@ Downloaded so far:
 
 | Folder | Committee | Years | Files |
 | --- | --- | --- | ---: |
-| `col-pdfs/hhhwqp/` | Hampstead Heath, Highgate Wood and Queen's Park | 2019–2026 | ~1,000 |
+| `col-pdfs/hhhwqp/` | Hampstead Heath, Highgate Wood and Queen's Park | 2014–2026 | ~1,640 |
 | `col-pdfs/finance/` | Finance Committee | 2025–2026 (15 meetings, 217 MB) | 265 |
 
 Finance Committee items on the Natural Environment Charities Review and the Grant
