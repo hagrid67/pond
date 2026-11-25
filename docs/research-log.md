@@ -264,8 +264,10 @@ the CSVs under [finance/](../finance/README.md).
   (254.8 → 411.4) and CPIH L522 (99.3 → 140.8).
 - **By March 2026:** RPI-adjusted £46.6m, CPIH-adjusted £40.9m, against an actual
   £44.2m (£43.1m excluding unspent income). The endowment has beaten CPIH but not RPI.
-- **Caveat:** the 2013/14 figure is before the Barratt bequest was split out
-  (restated −£310,643), so the base is slightly overstated.
+- **Caveat:** the 2013/14 figure is from before the restatement. The 2014/15
+  accounts restate it as £28.56m permanent plus £0.68m expendable, £29.25m in total.
+  Against later totals that include the expendable fund, the £28.87m base is about
+  £0.37m (1.3%) low, so the inflation lines would end about 1.3% higher.
 
 ### This log
 
