@@ -1429,6 +1429,16 @@ ENDOWMENT_FUNDS = (('permanent', 'Permanent endowment (1989 £15m Trust Fund)', 
                    ('expendable', 'Expendable endowment (Barratt bequest)', '#9ecae1'),
                    ('investment_income_fund', 'Unspent investment income (shown in endowment from 2025/26)', '#c6dbef'))
 MOVEMENTS = ('opening', 'income', 'expenditure', 'transfers', 'gains_losses', 'closing')
+INFLATION_DIR = REPO_ROOT / 'inflation'
+# (file, label, ONS series ID, colour) for the inflation lines on the endowment chart.
+ENDOWMENT_INFLATION = (('rpi', 'RPI', 'CHAW', '#ff7f0e'), ('cpih', 'CPIH', 'L522', '#2ca02c'))
+
+
+def load_march_index(name: str) -> dict[int, float]:
+    """March values of an ONS MM23 monthly index CSV in inflation/, keyed by year."""
+    with open(INFLATION_DIR / f'{name}.csv', newline='') as fh:
+        return {int(period[:4]): float(value) for period, value, *_ in csv.reader(fh)
+                if re.fullmatch(r'\d{4} MAR', period)}
 
 
 def endowment_series(rows):
@@ -1495,8 +1505,8 @@ def draw_endowment(rows, figsize) -> plt.Figure:
             if fy in x and figure != 'movement_table' and fund == 'total' and abs(v / 1e6 - bottom[x[fy]]) > 0.01:
                 lvl.plot(x[fy] + 0.25, v / 1e6, 'X', color='#d62728', ms=10, zorder=5)
                 lvl.annotate(f'{figure.replace("_", " ")}:\n£{v / 1e6:.2f}m', (x[fy] + 0.25, v / 1e6),
-                             xytext=(8, -34), textcoords='offset points', fontsize=8.5, color='#d62728',
-                             bbox=dict(fc='white', ec='none', alpha=0.85, pad=1),
+                             xytext=(8, -34 if fy != years[-1] else -70), textcoords='offset points',
+                             fontsize=8.5, color='#d62728', bbox=dict(fc='white', ec='none', alpha=0.85, pad=1),
                              arrowprops=dict(arrowstyle='-', color='#d62728', lw=0.6))
     lvl.plot([], [], 'X', color='#d62728', ms=9, ls='none', label='Different total stated elsewhere in the same accounts')
     for fy in years:
@@ -1506,12 +1516,25 @@ def draw_endowment(rows, figsize) -> plt.Figure:
             p = table.get((prev, fund)) if prev else None
             if t and p and t['opening'] != p['closing']:
                 lvl.annotate(f'opening restated\n{t["opening"] - p["closing"]:+,}', (x[fy] - 0.5, t['opening'] / 1e6),
-                             xytext=(-30, 34), textcoords='offset points', ha='center', fontsize=8.5, color='#d62728',
+                             xytext=(-30, 34 if x[fy] < len(years) - 1 else 64), textcoords='offset points',
+                             ha='center', fontsize=8.5, color='#d62728',
                              arrowprops=dict(arrowstyle='->', color='#d62728', lw=0.8))
+    base_year, base_value = years[0], bottom[0]
+    base_march = int(base_year[:4]) + 1
+    for name, label, cdid, color in ENDOWMENT_INFLATION:
+        index = load_march_index(name)
+        pts = [(x[y], base_value * index[int(y[:4]) + 1] / index[base_march]) for y in years
+               if int(y[:4]) + 1 in index]
+        lvl.plot(*zip(*pts), '--', color=color, lw=2, zorder=4,
+                 label=f'{label}-adjusted: £{base_value:.2f}m at Mar {base_march} × {label} (ONS {cdid}) '
+                       f'Mar of each year / Mar {base_march}')
+        lvl.annotate(f'{label}\n£{pts[-1][1]:.1f}m', pts[-1], xytext=(44, 0), textcoords='offset points',
+                     fontsize=9, color=color, fontweight='bold', ha='left', va='center')
     lvl.axhline(15, color='#555555', ls=':', lw=1)
     lvl.text(len(years) - 0.6, 15.3, 'Original 1989 endowment £15m', fontsize=8.5, color='#555555', ha='right',
              bbox=dict(fc='white', ec='none', alpha=0.85, pad=1))
-    lvl.set_ylim(0, max(bottom) * 1.18)
+    lvl.set_ylim(0, max(bottom) * 1.25)
+    lvl.set_xlim(-0.6, len(years) - 0.1)
     lvl.set_ylabel('£ million at 31 March')
     lvl.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'£{v:g}m'))
     lvl.legend(loc='upper left', fontsize=9, frameon=False)

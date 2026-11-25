@@ -253,6 +253,20 @@ the CSVs under [finance/](../finance/README.md).
   - `--chart endowment`
   - Notes in [finance/README.md](../finance/README.md#endowment-consistency)
 
+### Endowment against inflation
+
+> Add dashed lines for RPI and CPI-H inflation to the heath endowment value chart,
+> rebased to the first available value (I see £28.9m in 2013/14; pick an appropriate
+> month; add notes to the legend.)
+
+- **Rebasing:** both lines start at the 31 March 2014 value (£28.87m) and use March
+  index values each year, to match the 31 March year-end. Sources are ONS RPI CHAW
+  (254.8 → 411.4) and CPIH L522 (99.3 → 140.8).
+- **By March 2026:** RPI-adjusted £46.6m, CPIH-adjusted £40.9m, against an actual
+  £44.2m (£43.1m excluding unspent income). The endowment has beaten CPIH but not RPI.
+- **Caveat:** the 2013/14 figure is before the Barratt bequest was split out
+  (restated −£310,643), so the base is slightly overstated.
+
 ### This log
 
 > If you haven't already, please record the my prompts / queries and your textual

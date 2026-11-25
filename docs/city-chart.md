@@ -268,7 +268,9 @@ only the shared `--figsize`, `--output` and `--show` options (`costs` and
 
 - **Output:** `charts/endowment-history.png`, from `finance/endowment-history.csv`.
 - **Panels:** year-end endowment by fund, with totals stated elsewhere marked ✖ and
-  restated openings arrowed; investment gains/losses; income received against money
+  restated openings arrowed, plus dashed RPI and CPIH lines (from `inflation/`)
+  rebased to the first year-end value (£28.87m at 31 March 2014, using March index
+  values); investment gains/losses; income received against money
   paid out (to Heath running costs, investment fees, other draws on capital) and the
   Transfer Order maximum contribution.
 - **Checks:** `endowment_checks` tests that each movement table adds up, that each

@@ -131,3 +131,9 @@ def test_endowment_checks_flag_restatements_and_bad_comparative() -> None:
     assert '2021/22 narrative total 34,358,804' in text
     assert 'comparative table' in text and '36,860,766' in text
     assert len(issues) == 5
+
+
+def test_load_march_index_reads_ons_march_values() -> None:
+    rpi = city_chart.load_march_index('rpi')
+    assert rpi[2014] == 254.8 and rpi[2026] == 411.4
+    assert city_chart.load_march_index('cpih')[2014] == 99.3
