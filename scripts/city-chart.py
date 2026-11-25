@@ -1525,11 +1525,11 @@ def draw_endowment(rows, figsize) -> plt.Figure:
         index = load_march_index(name)
         pts = [(x[y], base_value * index[int(y[:4]) + 1] / index[base_march]) for y in years
                if int(y[:4]) + 1 in index]
-        lvl.plot(*zip(*pts), '--', color=color, lw=2, zorder=4,
+        lvl.plot(*zip(*pts), '--', color=color, lw=2, zorder=4, alpha=0.5,
                  label=f'{label}-adjusted: £{base_value:.2f}m at Mar {base_march} × {label} (ONS {cdid}) '
                        f'Mar of each year / Mar {base_march}')
         lvl.annotate(f'{label}\n£{pts[-1][1]:.1f}m', pts[-1], xytext=(44, 0), textcoords='offset points',
-                     fontsize=9, color=color, fontweight='bold', ha='left', va='center')
+                     fontsize=9, color=color, fontweight='bold', ha='left', va='center', alpha=0.5)
     lvl.axhline(15, color='#555555', ls=':', lw=1)
     lvl.text(len(years) - 0.6, 15.3, 'Original 1989 endowment £15m', fontsize=8.5, color='#555555', ha='right',
              bbox=dict(fc='white', ec='none', alpha=0.85, pad=1))
