@@ -1,0 +1,261 @@
+# Research log: prices, City of London papers and Heath finances
+
+A record of the questions asked and the findings, in order. Prompts in
+**Part B** are quoted verbatim. **Part A** covers the earlier part of the work,
+whose prompts survive only in session notes; those prompts are paraphrased.
+Figures cite the committee papers by meeting folder and item, for example
+`2026-0203/12` (`col-pdfs/hhhwqp/2026-0203/12-…pdf`). Page-level references are in
+the CSVs under [finance/](../finance/README.md).
+
+## Part A: earlier work (prompts paraphrased)
+
+### Ponds and Lido price charts (`scripts/price-chart.py`)
+
+- **Run and annotate the bathing ponds price chart.** Arrows and labels added to the
+  four ticket-price lines. Use `./ve312pond/bin/python` for everything (recorded in
+  `.github/copilot-instructions.md`).
+- **Compare prices with inflation.** ONS RPI (CHAW), CPI (D7BT) and CPIH (L522)
+  downloaded into `inflation/`. The chart uses monthly index values and forecasts to
+  May 2029 at the latest annual rate.
+- **Verify historical tariffs.** Official City of London fee schedules confirmed
+  annual tickets of £110/£55 (2011), £115/£60 (2012), £118.50/£62 (2013),
+  £121.50/£63.50 (2014) and £125/£66 (2015–2018), and PAYG £2/£1 (2011–2018).
+  2005–2010 were back-filled with the earliest verified price (£110/£55) as an
+  assumption. Source PDFs are archived in `col-pdfs/`.
+- **Effective dates.** Every schedule runs from 1 April (8 April in 2026), so the
+  charts align on April.
+- **Chart options added:** sub-charts, step lines, labels for rises over 10%,
+  `--start-year`, `--rpi`/`--cpih` with base years, output filenames that reflect
+  the options, `--geometric` (2027 price as the geometric mean of 2026 and 2028),
+  `--lido` (three panels: 12-month, peak and off-peak), `--core`, `--monthly`
+  (rolling monthly tickets, exactly +20% over the 12-month price for Ponds and
+  Lido, +19.8% for the combined ticket after rounding), `--ponds`, `--upload` and
+  `--figsize`.
+- **Lido prices.** `prices/lido-fees.csv` was built from the 2019–2026 fee schedules.
+  The 2026 Swim Forum proposals are in `prices/proposals-2026.csv`.
+- **Google Drive upload.** `scripts/upload-charts-drive.py` uploads to
+  SwimForum-2026/charts. Later it gained an `upload-timestamp` file, so only new
+  charts are uploaded, and `--force` to upload them all.
+
+### Committee papers: download, scan and charts
+
+- **Download committee papers.** `scripts/city-download.py` mirrors the ModernGov
+  archive per meeting, with an `index.csv`. Presets cover HHHWQP, HHCC, Finance and
+  RAS. `scripts/city-scan.py` searches the papers with regex topics and caches the
+  extracted text, with optional OCR.
+- **Swimming finance charts.** `scripts/city-chart.py` draws the budget Sankey,
+  swimming income forecasts, costs vs income, cost per swim, the capital project and
+  maintenance. Data and caveats are in `finance/*.csv` and
+  [finance/commentary.md](../finance/commentary.md).
+- **Benchmark charts.** Ponds and Lido are emphasised, with guide lines at the
+  proposed 2028 prices.
+- **Heath staff costs and the 266k lifeguard overspend.** The overspend was added to
+  the estimate band, and the timing and size of the employer NI rise were labelled.
+  Staff costs in the accounts include casual and temporary staff such as lifeguards,
+  but not contracted security. The summer 2026 Lido security response was noted
+  ([commentary.md](../finance/commentary.md)).
+- **Sankey.** Larger labels. "Net expenditure" is the cost the City covers.
+  Employees are split into Swimming staff (HMPA estimate £1.83m, with ticks at
+  £1.32m, £1.56m and £1.83m) and other staff.
+- **Lifeguard and Heath salaries.** The papers publish no lifeguard pay. Corporate
+  pay scales are summarised in commentary.md.
+- **Endowment size and income.** The 1989 £15m Trust Fund was worth about £44m by
+  2026. It pays a capped contribution of about £1.4–1.5m a year to running costs.
+- **Men's Pond maintenance items.** The 2026/27 Cyclical Works Programme (CWP) has
+  £49k across 7 items; the items and costs are listed in commentary.md.
+- **CWP pie charts.** `scripts/extract-cwp.py` builds `finance/cwp.csv`;
+  `--chart cwp` draws the pies, with notes in [finance/cwp.md](../finance/cwp.md):
+  - The 2020/21 list is actual spending (£778,200).
+  - The 2021/22 lists are deferred items and a reserve list, not funded projects.
+  - The 2026/27 list (£1.51m) is planned.
+  - cwp.md also traces the Men's Pond diving board and jetty history.
+- **Switching to a cheaper model for chart work.** Possible: start a fresh session
+  that points at these docs, so the lost context is small.
+
+## Part B: recent prompts (verbatim)
+
+### City contribution, the new funding model, and grants (23 Nov 2026)
+
+> Check that we have downloaded all the latest meeting docs / reports from the HHHHWQP
+> meetings since October, and download any we have missed. In the 3 Feb 2026 HHHWQP
+> meeting in the Heath Operational Budget it says the city contributed (or was
+> projected to contribute) £7.06m pounds. We understand the "new funding model" is
+> going to set a declining level of funding going forward. Can you find any
+> statements about what this is going to be, or a formula, and the wording used to
+> refer to it? Extract from the previous years any statements about each year's
+> contribution. … Record these in a CSV, with the source doc, and the wording they
+> use to describe the contribution, eg do they sometimes call it "local risk"? If
+> possible include the source of the funds - I think this is always the City's
+> Estate Fund, and this was previously known as "City's Cash". But please list any
+> aberrations. Extract any mentions of external grants - eg I think they got external
+> funding from Sport England for the resurfacing of the running track.
+
+- **New papers:** nothing new since October; the next meeting is on 1 Feb 2027.
+- **No formula has been published.** The Grant Funding Model (GFM) principles paper
+  was taken in private at HHHWQP (8 Dec 2025) and at the Finance Committee
+  (13 Jan 2026).
+- **The 2026/27 grant from City's Estate is £5.478m.** That is 9.42% (£340k) less
+  than 2025/26. It is made up of the Core Grant (Local Risk) of £1.828m, plus
+  Additional Grants of £1.956m for City Surveyor works and £1.694m for recharges and
+  support services. The core grant is last year's core grant plus a 3% uplift and
+  adjustments (`2026-0203/12` appendix 2).
+- **Future years:** the grant is "fixed" for a three-year grant period, and a
+  baseline increase is "extremely unlikely" in years 2 and 3 (`2026-1027/11`). So
+  the funding is flat in cash terms, which is a decline in real terms.
+- **The £7.06m** is the Q3 2025/26 projected outturn of Total Net Expenditure.
+- **Wording:**
+  - The accounts say "contribution towards the running costs of the charity".
+  - Outturn reports say "deficit funding".
+  - From 2026/27 the papers say "grant funding", "Core Grant (Local Risk)" and
+    "Additional Grant".
+  - "Local risk" means the budget Heath managers control; it is not the City
+    contribution.
+- **Source fund:** always City's Cash, renamed City's Estate (the accounts change
+  name between 2022/23 and 2023/24).
+- **Other aberrations:**
+  - Budget tables before 2025 cover the whole committee (Heath plus Highgate Wood
+    and Queen's Park).
+  - Some years include capital funding.
+  - Bases are restated between papers.
+- **Grants:** no Sport England grant for the athletics track. The £2m resurfacing
+  was a City capital bid; Sport England and others were only to be approached. The
+  external money found is small: cricket boards (£46,845 and £23,000), Barnet CIL
+  (£65k), and pond and playground donations.
+- **Outputs:**
+  - [finance/city-contribution.csv](../finance/city-contribution.csv)
+  - [finance/external-grants.csv](../finance/external-grants.csv)
+  - [finance/funding-model.md](../finance/funding-model.md)
+
+### Finance Committee papers
+
+> Create a folder tree for downloading the Finance Committee papers and code to
+> support downloads in a similar way to the hhhwqp. Download papers from 2025 and 2026.
+
+- Downloaded with `city-download.py --committee finance --years 2025-2026`: 15
+  meetings and 265 files, saved under `col-pdfs/finance/`.
+- The City's Estate tables by committee add Hampstead, Queen's Park and Highgate
+  Wood figures: £9.3m (2025/26 budget) and £8.4m (2026/27 original budget).
+
+### City contribution chart
+
+> Write the code to make a chart of the city contributions. … You could perhaps label
+> the name change of the fund in 23/24. Run the chart and upload it.
+
+- `--chart contribution` draws `charts/city-contribution.png`. Bars show the amount
+  received each year, coloured City's Cash or City's Estate, with the rename marked.
+  2026/27 shows the grant split into its parts.
+- Every bar except 2026/27 is the total actually received. 2026/27 is the budgeted
+  grant.
+
+> Can you glean how much was spent on capital projects and cyclical works in 23/24
+> and 25/26? You have illustrated it with cross-hatching which appears to cover the
+> whole contribution.
+
+- **2023/24:** received £8.59m. Of that, CWP was £0.70m and capital additions
+  £3.23m (athletics track, swimming facilities, Mixed Pond rewire, vehicles),
+  leaving about £4.66m for other costs.
+- **2025/26:** received £8.25m. CWP was £3.57m (budgeted at £1.71m originally) and
+  capital additions £0.24m, leaving about £4.44m.
+- The bars are now split into CWP (hatched), capital additions and the remainder.
+
+> the .venv seems to be missing google packages - what should I install? Give me the
+> command for the upload please, including the full path to the python.
+
+- The project environment is `ve312pond`, which already has the Google packages.
+  Run `/home/jeremy/projects/pond/ve312pond/bin/python scripts/upload-charts-drive.py`
+  (add `--force` to upload all charts, or `--reauth` to sign in again).
+
+> Please explain again why we have £7.06m in the hh-budget-sankey chart for 25/26,
+> but in city-contribution we have £8.25m for 25/26.
+
+- Both are Total Net Expenditure. The Sankey uses the Q3 projected outturn
+  (£7,058k). The outturn was £8,246k, and the accounts show £8,250,811 received.
+- The £1.19m gap (£000):
+  - Heath operations: +340
+  - CWP: +617
+  - Recharges: +284
+  - City Surveyor repairs: −70
+  - Central risk: +17
+
+### Ponds Project (dams), 2014–2018 papers
+
+> Download the 5 previous years from HHHWQP (if available). Scan for evidence of the
+> "dams project" … Create a CSV to summaries dam works expenditure, with the usual
+> references to source documents. Create a chart.
+
+- **Download:** 25 meetings (2014–2018), about 640 PDFs.
+- **Budget history:**
+  - Jul 2011: £15.2m ±20% at 2010 prices.
+  - Jan 2015: estimate £21.2m against an £18.54m allocation, with £2.66m more
+    requested.
+  - Sep 2015: revised budget £21,161,334.
+- **Works:** on site from 13 Apr 2015 to 12 Oct 2016.
+- **Capitalised spend:** £1.06m (2013/14), £2.70m (2014/15), £8.67m (2015/16) and
+  £6.78m (2016/17), plus £0.54m earlier work in progress. Total £19.74m.
+- **No published final cost:** the Gateway 7 closure report (Sept 2018) was taken
+  in private.
+- This explains the high City contributions of £14.84m (2015/16) and £11.99m
+  (2016/17).
+- **Outputs:** [finance/dams-project.csv](../finance/dams-project.csv) and
+  `--chart dams`. The contribution chart now starts in 2012/13.
+
+> tell me the legislation wihch prompted the dam reinforcement works
+
+- The Reservoirs Act 1975, as amended by the Flood and Water Management Act 2010. In
+  Jan 2014 the papers say the 2010 Act "had changed the threshold for what
+  constituted high risk reservoirs and dams down to the requirement to prevent even
+  one loss of life in the event of failure".
+- **Design standard:** ICE (Institution of Civil Engineers) floods and reservoir
+  safety guidance, with the statutory Panel Engineer inspecting the dams.
+- **Constraint:** the Hampstead Heath Act 1871 duty to preserve the Heath's natural
+  aspect.
+- **Objectors:** argued there was no legal basis for works at that scale; there was
+  also a judicial review.
+
+> Can you tell if all the dams project funding came from city's cash / estate fund or
+> was any funding taken from the Heath Endowment (beyond the usual income)
+
+- **City's Cash funded it.** The accounting policy says City's Cash "provides grant
+  funding for certain capital works". The £2.66m overrun was requested "from the
+  City's Cash provisions for new schemes". In 2016/17 the City's "Funding for
+  Capital" income was £6,781,793, matching that year's project spending.
+- **The endowment wasn't used.** It paid only income to running costs and had no
+  transfers out during the project.
+- **The one draw on endowment capital** (£336,847 in 2014/15) was described as
+  "towards the operational costs".
+
+### Endowment history and consistency
+
+> Provide a chart of the level of the endowment, and the dividend / income paid out,
+> and any other outgoings, over the available years downloaded. Illustrate whether
+> the available figures are consistent or where there is an anomaly.
+
+- **Value:** the endowment went from £28.9m (2014) to £44.2m (2026). It lost £6.3m
+  in the March 2020 crash.
+- **Payments:** about £1.1–1.5m a year goes to running costs, plus £0.16–0.23m in
+  investment fees.
+- **What is consistent:**
+  - Each year's own fund-movement table adds up.
+  - In 2015/16–2018/19 the endowment's spending equals the payment to the Heath plus
+    fees, to the pound.
+- **Anomalies:**
+  - 2014/15: the opening balance is restated −£310,643 (Barratt bequest split out),
+    and £336,847 was drawn from capital.
+  - 2018/19: £166,821 of surplus income was transferred to the Heath.
+  - 2021/22: the narrative says £34,358,804, the table £34,551,690.
+  - 2023/24: the comparison table printed in the 2024/25 accounts reuses 2024/25
+    movements, so it doesn't add up. Confirmed from the page image.
+  - 2025/26: the opening balance is +£188,949 above the prior closing figure, and
+    three different totals are given (£44.21m, £43.10m and £42.15m).
+  - From 2022/23 fees are charged to the endowment's capital.
+- **Outputs:**
+  - [finance/endowment-history.csv](../finance/endowment-history.csv)
+  - `--chart endowment`
+  - Notes in [finance/README.md](../finance/README.md#endowment-consistency)
+
+### This log
+
+> If you haven't already, please record the my prompts / queries and your textual
+> responses / findings in an appropriate markdown document.
+
+- This file. Add new entries under Part B.

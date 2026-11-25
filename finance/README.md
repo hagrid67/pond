@@ -23,6 +23,7 @@ April–March.
 | `swim-counts.csv` | Swims per year at the Ponds and Lido, where reported (used for cost and income per swim) |
 | `swimming-maintenance.csv` | Cyclical Works Programme (CWP) items for Lido and bathing pond buildings, and maintenance cited in outturn reports |
 
+[../docs/research-log.md](../docs/research-log.md) records the questions asked and findings in order.
 [commentary.md](commentary.md) has working notes: summary tables, hypotheses
 about the contradictions, and the planned set of charts.
 
