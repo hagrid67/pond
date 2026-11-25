@@ -10,6 +10,7 @@ fiscal year, from finance/swimming-income.csv, flagging contradictory restatemen
 --chart staff: Heath staff costs (salaries, NI, pension) with swimming staff costs and an estimate.
 --chart cwp: Cyclical Works Programme list by site, with a project breakdown pie for each site.
 --chart contribution: City's Cash / City's Estate funding of the Hampstead Heath charity by year.
+--chart endowment: Hampstead Heath Trust Fund endowment value, income, payouts and consistency checks.
 --chart dams: Hampstead Heath Ponds Project (dam safety works, 2013-2017): budget history and spend.
 
 Sankey data: 2025/26 projected outturn from the Hampstead Heath Operating Budget table
@@ -50,11 +51,12 @@ CHART_OUTPUTS = {
     'cwp': 'cwp-2026-27.png',
     'contribution': 'city-contribution.png',
     'dams': 'ponds-project-dams.png',
+    'endowment': 'endowment-history.png',
 }
 DEFAULT_FIGSIZES = {
     'sankey': (18.0, 10.0), 'income': (14.0, 13.0), 'costs': (14.0, 10.0), 'per-swim': (12.0, 9.0),
     'capital': (14.0, 10.0), 'maintenance': (12.0, 6.5), 'staff': (14.0, 8.0),
-    'cwp': (22.0, 15.0), 'contribution': (14.0, 8.0), 'dams': (14.0, 11.0),
+    'cwp': (22.0, 15.0), 'contribution': (14.0, 8.0), 'dams': (14.0, 11.0), 'endowment': (15.0, 14.0),
 }
 SOURCE_NOTE = (
     'Source: City of London, Hampstead Heath, Highgate Wood & Queen\'s Park Committee, 3 Feb 2026 — '
@@ -1421,6 +1423,168 @@ def draw_dams(rows, figsize) -> plt.Figure:
     return fig
 
 
+# --- Endowment history (--chart endowment) ----------------------------------------------------
+
+ENDOWMENT_FUNDS = (('permanent', 'Permanent endowment (1989 £15m Trust Fund)', '#2171b5'),
+                   ('expendable', 'Expendable endowment (Barratt bequest)', '#9ecae1'),
+                   ('investment_income_fund', 'Unspent investment income (shown in endowment from 2025/26)', '#c6dbef'))
+MOVEMENTS = ('opening', 'income', 'expenditure', 'transfers', 'gains_losses', 'closing')
+
+
+def endowment_series(rows):
+    """Movement tables by (year, fund), stated totals, and per-year flows."""
+    table, totals, flows = {}, {}, {}
+    for r in rows:
+        fy, m, fund, v = r['fiscal_year'], r['measure'], r['fund'], int(r['value_gbp'])
+        if r['figure'] == 'comparative_table':
+            table.setdefault((fy, fund, 'comparative'), {})[m] = v
+        elif r['figure'] == 'movement_table' and m in MOVEMENTS and fund != 'total':
+            table.setdefault((fy, fund), {})[m] = v
+        elif m == 'closing':
+            totals.setdefault(fy, []).append((v, r['figure'], fund, r['note']))
+        else:
+            flows.setdefault(fy, {})[m] = v
+    return table, totals, flows
+
+
+def endowment_checks(table, totals):
+    """Return (year, message) anomalies: tables that don't add up, broken continuity, conflicting totals."""
+    issues = []
+    for key, t in sorted(table.items()):
+        calc = sum(t.get(m, 0) for m in MOVEMENTS[:-1])
+        if abs(calc - t['closing']) > 2:
+            where = ' (comparative table in the next year\'s accounts)' if len(key) == 3 else ''
+            issues.append((key[0], f'{key[1]}{where}: movements sum to {calc:,} not {t["closing"]:,}'))
+    table = {k: v for k, v in table.items() if len(k) == 2}
+    years = sorted({fy for fy, _ in table})
+    for prev, cur in zip(years, years[1:]):
+        for fund in ('permanent', 'expendable'):
+            a, b = table.get((prev, fund)), table.get((cur, fund))
+            if a and b and a['closing'] != b['opening']:
+                issues.append((cur, f'{fund} opening {b["opening"]:,} ≠ {prev} closing {a["closing"]:,} '
+                                    f'({b["opening"] - a["closing"]:+,})'))
+            if a is None and b and fund == 'expendable':
+                issues.append((cur, f'expendable endowment first shown separately ({b["opening"]:,}); '
+                                    f'{prev} total restated'))
+    for fy, vals in sorted(totals.items()):
+        table_total = sum(t['closing'] for (y, f), t in table.items() if y == fy and f in ('permanent', 'expendable'))
+        for v, figure, fund, _ in vals:
+            if fund == 'total' and abs(v - table_total) > 2 and figure != 'movement_table':
+                issues.append((fy, f'{figure} total {v:,} vs table {table_total:,} ({v - table_total:+,})'))
+    return issues
+
+
+def draw_endowment(rows, figsize) -> plt.Figure:
+    table, totals, flows = endowment_series(rows)
+    issues = endowment_checks(table, totals)
+    table = {k: v for k, v in table.items() if len(k) == 2}
+    years = sorted({fy for fy, _ in table})
+    x = {y: i for i, y in enumerate(years)}
+    fig, (lvl, gl, fl) = plt.subplots(3, 1, figsize=figsize, sharex=True, gridspec_kw={'height_ratios': (1.4, 0.6, 1)})
+
+    bottom = [0.0] * len(years)
+    for fund, label, color in ENDOWMENT_FUNDS:
+        vals = [table.get((y, fund), {}).get('closing', 0) / 1e6 for y in years]
+        if any(vals):
+            lvl.bar(range(len(years)), vals, 0.7, bottom=bottom, color=color, edgecolor='#555555', lw=0.5, label=label)
+            bottom = [b + v for b, v in zip(bottom, vals)]
+    for i, total in enumerate(bottom):
+        lvl.text(i, total + 0.4, f'£{total:.1f}m', ha='center', va='bottom', fontsize=9.5, fontweight='bold')
+    for fy, vals in totals.items():
+        for v, figure, fund, note in vals:
+            if fy in x and figure != 'movement_table' and fund == 'total' and abs(v / 1e6 - bottom[x[fy]]) > 0.01:
+                lvl.plot(x[fy] + 0.25, v / 1e6, 'X', color='#d62728', ms=10, zorder=5)
+                lvl.annotate(f'{figure.replace("_", " ")}:\n£{v / 1e6:.2f}m', (x[fy] + 0.25, v / 1e6),
+                             xytext=(8, -34), textcoords='offset points', fontsize=8.5, color='#d62728',
+                             bbox=dict(fc='white', ec='none', alpha=0.85, pad=1),
+                             arrowprops=dict(arrowstyle='-', color='#d62728', lw=0.6))
+    lvl.plot([], [], 'X', color='#d62728', ms=9, ls='none', label='Different total stated elsewhere in the same accounts')
+    for fy in years:
+        for fund in ('permanent',):
+            t = table.get((fy, fund))
+            prev = years[x[fy] - 1] if x[fy] else None
+            p = table.get((prev, fund)) if prev else None
+            if t and p and t['opening'] != p['closing']:
+                lvl.annotate(f'opening restated\n{t["opening"] - p["closing"]:+,}', (x[fy] - 0.5, t['opening'] / 1e6),
+                             xytext=(-30, 34), textcoords='offset points', ha='center', fontsize=8.5, color='#d62728',
+                             arrowprops=dict(arrowstyle='->', color='#d62728', lw=0.8))
+    lvl.axhline(15, color='#555555', ls=':', lw=1)
+    lvl.text(len(years) - 0.6, 15.3, 'Original 1989 endowment £15m', fontsize=8.5, color='#555555', ha='right',
+             bbox=dict(fc='white', ec='none', alpha=0.85, pad=1))
+    lvl.set_ylim(0, max(bottom) * 1.18)
+    lvl.set_ylabel('£ million at 31 March')
+    lvl.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'£{v:g}m'))
+    lvl.legend(loc='upper left', fontsize=9, frameon=False)
+    lvl.set_title('Endowment value at year end (fund movement tables in each year\'s accounts)', fontsize=12, loc='left')
+
+    gains = [sum(table.get((y, f), {}).get('gains_losses', 0) for f, _, _ in ENDOWMENT_FUNDS) / 1e6 for y in years]
+    gl.bar(range(len(years)), gains, 0.7, color=['#41ab5d' if g >= 0 else '#d62728' for g in gains])
+    for i, g in enumerate(gains):
+        gl.text(i, g + (0.25 if g >= 0 else -0.25), f'{g:+.2f}m', ha='center', va='bottom' if g >= 0 else 'top',
+                fontsize=8.5)
+    gl.axhline(0, color='#555555', lw=0.8)
+    gl.set_ylim(min(gains) * 1.45, max(gains) * 1.45)
+    gl.set_ylabel('£ million')
+    gl.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'£{v:g}m'))
+    gl.set_title('Investment gains and losses (revaluation)', fontsize=12, loc='left')
+
+    parts = (('contribution_paid', 'Paid to Heath running costs', '#08519c', None),
+             ('fees', 'Investment management fees', '#fd8d3c', None),
+             ('other', 'Other outgoings from capital', '#d62728', '//'))
+    stacks = {k: [] for k, *_ in parts}
+    for y in years:
+        f = flows.get(y, {})
+        perm = table.get((y, 'permanent'), {})
+        contribution = f.get('contribution_paid', 0)
+        if y >= '2022/23':
+            fees = -perm.get('expenditure', 0)
+        elif contribution and perm.get('expenditure'):
+            fees = -perm['expenditure'] - contribution
+        else:
+            fees = f.get('management_fees', 0)
+        other = (-perm.get('transfers', 0)) + (336847 if y == '2014/15' else 0)
+        if y == '2025/26':
+            fees = -perm.get('expenditure', 0)
+        for k, v in (('contribution_paid', contribution), ('fees', fees), ('other', other)):
+            stacks[k].append(v / 1e6)
+    base = [0.0] * len(years)
+    for k, label, color, hatch in parts:
+        fl.bar(range(len(years)), stacks[k], 0.7, bottom=base, color=color, hatch=hatch, edgecolor='#555555', lw=0.5,
+               label=label)
+        base = [b + v for b, v in zip(base, stacks[k])]
+    for i, y in enumerate(years):
+        if stacks['other'][i]:
+            fl.text(i, base[i] + 0.03, '£0.34m drawn\nfrom capital' if y == '2014/15' else '£0.17m surplus\nincome to Heath',
+                    ha='center', va='bottom', fontsize=8, color='#d62728')
+        if not stacks['contribution_paid'][i]:
+            fl.text(i, max(base[i], 0.55) + (0.12 if stacks['other'][i] else 0.03) + (0.12 if base[i] < 0.55 else 0),
+                    'payment to Heath\nnot stated', ha='center', va='bottom', fontsize=8, color='#555555')
+        elif not stacks['fees'][i]:
+            fl.text(i, base[i] - 0.04, 'fees not\nshown', ha='center', va='top', fontsize=8, color='white')
+    inc = [(x[y], flows[y]['investment_income'] / 1e6) for y in years if 'investment_income' in flows.get(y, {})]
+    fl.plot(*zip(*inc), 'o-', color='#41ab5d', lw=2, ms=7, label='Investment income received', zorder=5)
+    caps = [(x[y], flows[y]['contribution_cap'] / 1e6) for y in years if 'contribution_cap' in flows.get(y, {})]
+    fl.plot(*zip(*caps), '_', color='black', ms=28, mew=2.5, ls='none', label='Transfer Order maximum contribution')
+    fl.set_ylim(0, max(v for _, v in inc) * 1.3)
+    fl.set_ylabel('£ million')
+    fl.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'£{v:g}m'))
+    fl.legend(loc='upper left', fontsize=9, frameon=False, ncol=2)
+    fl.set_title('Income in and money out', fontsize=12, loc='left')
+    fl.set_xticks(range(len(years)), years)
+    for ax in (lvl, gl, fl):
+        ax.grid(axis='y', alpha=0.3)
+        ax.spines[['top', 'right']].set_visible(False)
+
+    fig.suptitle('Hampstead Heath Trust Fund endowment, 2013/14–2025/26', fontsize=15, fontweight='bold')
+    checks = ('Consistency checks (finance/endowment-history.csv): each year\'s own movement table adds up, and fees = '
+              'table expenditure − payment to Heath. Anomalies found:\n') + \
+        '\n'.join(f'  {fy}: {msg}' for fy, msg in issues)
+    fig.text(0.01, 0.01, checks + '\n' + FINANCE_NOTE + ' 2021/22–2023/24 tables read by OCR of rendered pages.',
+             fontsize=8, va='bottom', family='DejaVu Sans')
+    fig.tight_layout(rect=(0, 0.04 + 0.013 * len(issues), 1, 0.97))
+    return fig
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--chart', choices=('sankey', *CHART_OUTPUTS), default='sankey',
@@ -1462,6 +1626,8 @@ def main() -> None:
                          figsize)
     elif args.chart == 'cwp':
         fig = draw_cwp(read_rows(FINANCE_DIR / 'cwp.csv'), args.cwp_year, figsize)
+    elif args.chart == 'endowment':
+        fig = draw_endowment(read_rows(FINANCE_DIR / 'endowment-history.csv'), figsize)
     elif args.chart == 'dams':
         fig = draw_dams(read_rows(FINANCE_DIR / 'dams-project.csv'), figsize)
     elif args.chart == 'contribution':

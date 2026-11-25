@@ -263,3 +263,14 @@ only the shared `--figsize`, `--output` and `--show` options (`costs` and
   capitalised spend from the accounts at each 31 March.
 - **Bottom panel:** the City contribution 2012/13–2017/18, with the dam works capital
   additions hatched.
+
+### Endowment (`--chart endowment`)
+
+- **Output:** `charts/endowment-history.png`, from `finance/endowment-history.csv`.
+- **Panels:** year-end endowment by fund, with totals stated elsewhere marked ✖ and
+  restated openings arrowed; investment gains/losses; income received against money
+  paid out (to Heath running costs, investment fees, other draws on capital) and the
+  Transfer Order maximum contribution.
+- **Checks:** `endowment_checks` tests that each movement table adds up, that each
+  closing balance equals the next year's opening, and that narrative/balance-sheet totals
+  match the table; the anomalies are listed under the chart.

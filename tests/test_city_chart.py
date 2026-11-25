@@ -119,3 +119,15 @@ def test_dams_series_totals_capitalised_ponds_project_spend() -> None:
     assert additions['2016/17'] == 6781793
     assert wip + sum(additions.values()) == 19743363
     assert contribution['2015/16'] == 14844061
+
+
+def test_endowment_checks_flag_restatements_and_bad_comparative() -> None:
+    table, totals, _ = city_chart.endowment_series(
+        city_chart.read_rows(city_chart.FINANCE_DIR / 'endowment-history.csv'))
+    issues = city_chart.endowment_checks(table, totals)
+    text = ' | '.join(f'{fy} {msg}' for fy, msg in issues)
+    assert '2014/15 permanent opening 28,563,637' in text
+    assert '2025/26 permanent opening 38,667,859' in text and '+188,949' in text
+    assert '2021/22 narrative total 34,358,804' in text
+    assert 'comparative table' in text and '36,860,766' in text
+    assert len(issues) == 5

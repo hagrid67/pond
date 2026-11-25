@@ -1,0 +1,152 @@
+fiscal_year,measure,fund,value_gbp,figure,report_date,source,page,note
+2013/14,opening,permanent,26842916,movement_table,2014-09-15,2014-0915/07-s40470-appendix-1-hh-consolidated-2013-14.pdf,32,Income passes through the general fund in this format
+2013/14,gains_losses,permanent,2031364,movement_table,2014-09-15,2014-0915/07-s40470-appendix-1-hh-consolidated-2013-14.pdf,32,Income passes through the general fund in this format
+2013/14,closing,permanent,28874280,movement_table,2014-09-15,2014-0915/07-s40470-appendix-1-hh-consolidated-2013-14.pdf,32,Income passes through the general fund in this format
+2014/15,opening,permanent,28563637,movement_table,2015-09-21,2015-0921/10-s54615-a4-hampstead-heath-consolidated-2014-15-with-1314-restatemen.pdf,31,"Opening restated; £336,847 'met from the Permanent Endowment Fund... used towards the operational costs' (p7)"
+2014/15,expenditure,permanent,-336847,movement_table,2015-09-21,2015-0921/10-s54615-a4-hampstead-heath-consolidated-2014-15-with-1314-restatemen.pdf,31,"Opening restated; £336,847 'met from the Permanent Endowment Fund... used towards the operational costs' (p7)"
+2014/15,gains_losses,permanent,1779961,movement_table,2015-09-21,2015-0921/10-s54615-a4-hampstead-heath-consolidated-2014-15-with-1314-restatemen.pdf,31,"Opening restated; £336,847 'met from the Permanent Endowment Fund... used towards the operational costs' (p7)"
+2014/15,closing,permanent,30006751,movement_table,2015-09-21,2015-0921/10-s54615-a4-hampstead-heath-consolidated-2014-15-with-1314-restatemen.pdf,31,"Opening restated; £336,847 'met from the Permanent Endowment Fund... used towards the operational costs' (p7)"
+2014/15,opening,expendable,684493,movement_table,2015-09-21,2015-0921/10-s54615-a4-hampstead-heath-consolidated-2014-15-with-1314-restatemen.pdf,31,"First year shown separately (Barratt bequest, restated)"
+2014/15,gains_losses,expendable,32680,movement_table,2015-09-21,2015-0921/10-s54615-a4-hampstead-heath-consolidated-2014-15-with-1314-restatemen.pdf,31,"First year shown separately (Barratt bequest, restated)"
+2014/15,closing,expendable,717173,movement_table,2015-09-21,2015-0921/10-s54615-a4-hampstead-heath-consolidated-2014-15-with-1314-restatemen.pdf,31,"First year shown separately (Barratt bequest, restated)"
+2015/16,opening,permanent,30006751,movement_table,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,31,
+2015/16,income,permanent,1301918,movement_table,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,31,
+2015/16,expenditure,permanent,-1301918,movement_table,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,31,
+2015/16,transfers,permanent,0,movement_table,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,31,
+2015/16,gains_losses,permanent,-1784612,movement_table,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,31,
+2015/16,closing,permanent,28222139,movement_table,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,31,
+2015/16,opening,expendable,717173,movement_table,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,31,
+2015/16,income,expendable,20455,movement_table,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,31,
+2015/16,expenditure,expendable,-20455,movement_table,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,31,
+2015/16,transfers,expendable,0,movement_table,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,31,
+2015/16,gains_losses,expendable,-30719,movement_table,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,31,
+2015/16,closing,expendable,686454,movement_table,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,31,
+2016/17,opening,permanent,28222139,movement_table,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,30,
+2016/17,income,permanent,1305550,movement_table,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,30,
+2016/17,expenditure,permanent,-1305550,movement_table,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,30,
+2016/17,transfers,permanent,0,movement_table,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,30,
+2016/17,gains_losses,permanent,3409066,movement_table,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,30,
+2016/17,closing,permanent,31631205,movement_table,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,30,
+2016/17,opening,expendable,686454,movement_table,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,30,
+2016/17,income,expendable,21306,movement_table,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,30,
+2016/17,expenditure,expendable,-21306,movement_table,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,30,
+2016/17,transfers,expendable,0,movement_table,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,30,
+2016/17,gains_losses,expendable,60784,movement_table,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,30,
+2016/17,closing,expendable,747238,movement_table,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,30,
+2017/18,opening,permanent,31631205,movement_table,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,31,
+2017/18,income,permanent,1262815,movement_table,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,31,
+2017/18,expenditure,permanent,-1262815,movement_table,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,31,
+2017/18,transfers,permanent,0,movement_table,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,31,
+2017/18,gains_losses,permanent,325917,movement_table,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,31,
+2017/18,closing,permanent,31957122,movement_table,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,31,
+2017/18,opening,expendable,747238,movement_table,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,31,
+2017/18,income,expendable,20185,movement_table,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,31,
+2017/18,expenditure,expendable,-20185,movement_table,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,31,
+2017/18,transfers,expendable,0,movement_table,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,31,
+2017/18,gains_losses,expendable,5229,movement_table,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,31,
+2017/18,closing,expendable,752467,movement_table,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,31,
+2018/19,opening,permanent,31957122,movement_table,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,33,"Transfer: 'surplus on the permanent endowment of £166,821... transferred to unrestricted funds'"
+2018/19,income,permanent,1502982,movement_table,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,33,"Transfer: 'surplus on the permanent endowment of £166,821... transferred to unrestricted funds'"
+2018/19,expenditure,permanent,-1336161,movement_table,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,33,"Transfer: 'surplus on the permanent endowment of £166,821... transferred to unrestricted funds'"
+2018/19,transfers,permanent,-166821,movement_table,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,33,"Transfer: 'surplus on the permanent endowment of £166,821... transferred to unrestricted funds'"
+2018/19,gains_losses,permanent,-162965,movement_table,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,33,"Transfer: 'surplus on the permanent endowment of £166,821... transferred to unrestricted funds'"
+2018/19,closing,permanent,31794157,movement_table,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,33,"Transfer: 'surplus on the permanent endowment of £166,821... transferred to unrestricted funds'"
+2018/19,opening,expendable,752467,movement_table,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,33,"Loss exactly reverses the 2017/18 gain of £5,229"
+2018/19,income,expendable,22672,movement_table,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,33,"Loss exactly reverses the 2017/18 gain of £5,229"
+2018/19,expenditure,expendable,-22672,movement_table,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,33,"Loss exactly reverses the 2017/18 gain of £5,229"
+2018/19,transfers,expendable,0,movement_table,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,33,"Loss exactly reverses the 2017/18 gain of £5,229"
+2018/19,gains_losses,expendable,-5229,movement_table,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,33,"Loss exactly reverses the 2017/18 gain of £5,229"
+2018/19,closing,expendable,747238,movement_table,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,33,"Loss exactly reverses the 2017/18 gain of £5,229"
+2019/20,opening,permanent,31794157,movement_table,2021-05-26,2021-0526/13-s152906-a4-hampstead-heath-consolidated-redacted.pdf,37,Covid market fall (31 Mar 2020)
+2019/20,gains_losses,permanent,-6191315,movement_table,2021-05-26,2021-0526/13-s152906-a4-hampstead-heath-consolidated-redacted.pdf,37,Covid market fall (31 Mar 2020)
+2019/20,closing,permanent,25602842,movement_table,2021-05-26,2021-0526/13-s152906-a4-hampstead-heath-consolidated-redacted.pdf,37,Covid market fall (31 Mar 2020)
+2019/20,opening,expendable,747238,movement_table,2021-05-26,2021-0526/13-s152906-a4-hampstead-heath-consolidated-redacted.pdf,37,
+2019/20,gains_losses,expendable,-106075,movement_table,2021-05-26,2021-0526/13-s152906-a4-hampstead-heath-consolidated-redacted.pdf,37,
+2019/20,closing,expendable,641163,movement_table,2021-05-26,2021-0526/13-s152906-a4-hampstead-heath-consolidated-redacted.pdf,37,
+2020/21,opening,permanent,25602842,movement_table,2022-06-15,2022-0615/12-s170858-a4-hampstead-heath-consolidated-2021-final.pdf,40,OCR
+2020/21,gains_losses,permanent,6565783,movement_table,2022-06-15,2022-0615/12-s170858-a4-hampstead-heath-consolidated-2021-final.pdf,40,OCR
+2020/21,closing,permanent,32168625,movement_table,2022-06-15,2022-0615/12-s170858-a4-hampstead-heath-consolidated-2021-final.pdf,40,OCR
+2020/21,opening,expendable,641163,movement_table,2022-06-15,2022-0615/12-s170858-a4-hampstead-heath-consolidated-2021-final.pdf,40,OCR
+2020/21,gains_losses,expendable,114223,movement_table,2022-06-15,2022-0615/12-s170858-a4-hampstead-heath-consolidated-2021-final.pdf,40,OCR
+2020/21,closing,expendable,755386,movement_table,2022-06-15,2022-0615/12-s170858-a4-hampstead-heath-consolidated-2021-final.pdf,40,OCR
+2021/22,opening,permanent,32168625,movement_table,2023-05-17,2023-0517/13-s185753-a4-hampstead-heath-consolidated-2122-final-col-signed.pdf,39,Table is vector graphics; read by OCR of the rendered page
+2021/22,gains_losses,permanent,1600239,movement_table,2023-05-17,2023-0517/13-s185753-a4-hampstead-heath-consolidated-2122-final-col-signed.pdf,39,Table is vector graphics; read by OCR of the rendered page
+2021/22,closing,permanent,33768864,movement_table,2023-05-17,2023-0517/13-s185753-a4-hampstead-heath-consolidated-2122-final-col-signed.pdf,39,Table is vector graphics; read by OCR of the rendered page
+2021/22,opening,expendable,755386,movement_table,2023-05-17,2023-0517/13-s185753-a4-hampstead-heath-consolidated-2122-final-col-signed.pdf,39,Rendered-page OCR
+2021/22,gains_losses,expendable,27440,movement_table,2023-05-17,2023-0517/13-s185753-a4-hampstead-heath-consolidated-2122-final-col-signed.pdf,39,Rendered-page OCR
+2021/22,closing,expendable,782826,movement_table,2023-05-17,2023-0517/13-s185753-a4-hampstead-heath-consolidated-2122-final-col-signed.pdf,39,Rendered-page OCR
+2022/23,opening,permanent,33768864,movement_table,2024-05-21,2024-0521/12a-s202700-signed-a4-hampstead-heath-2223-final.pdf,41,From 2022/23 investment management costs are charged to the permanent endowment; rendered-page OCR
+2022/23,expenditure,permanent,-163923,movement_table,2024-05-21,2024-0521/12a-s202700-signed-a4-hampstead-heath-2223-final.pdf,41,From 2022/23 investment management costs are charged to the permanent endowment; rendered-page OCR
+2022/23,gains_losses,permanent,599107,movement_table,2024-05-21,2024-0521/12a-s202700-signed-a4-hampstead-heath-2223-final.pdf,41,From 2022/23 investment management costs are charged to the permanent endowment; rendered-page OCR
+2022/23,closing,permanent,34204048,movement_table,2024-05-21,2024-0521/12a-s202700-signed-a4-hampstead-heath-2223-final.pdf,41,From 2022/23 investment management costs are charged to the permanent endowment; rendered-page OCR
+2022/23,opening,expendable,782826,movement_table,2024-05-21,2024-0521/12a-s202700-signed-a4-hampstead-heath-2223-final.pdf,41,Rendered-page OCR
+2022/23,gains_losses,expendable,-13562,movement_table,2024-05-21,2024-0521/12a-s202700-signed-a4-hampstead-heath-2223-final.pdf,41,Rendered-page OCR
+2022/23,closing,expendable,769264,movement_table,2024-05-21,2024-0521/12a-s202700-signed-a4-hampstead-heath-2223-final.pdf,41,Rendered-page OCR
+2023/24,opening,permanent,34204048,movement_table,2025-02-04,2025-0204/13-s214651-appendix-1-hampstead-heath-2324-annual-report-1.pdf,41,Rendered-page OCR
+2023/24,expenditure,permanent,-171451,movement_table,2025-02-04,2025-0204/13-s214651-appendix-1-hampstead-heath-2324-annual-report-1.pdf,41,Rendered-page OCR
+2023/24,gains_losses,permanent,1992862,movement_table,2025-02-04,2025-0204/13-s214651-appendix-1-hampstead-heath-2324-annual-report-1.pdf,41,Rendered-page OCR
+2023/24,closing,permanent,36025459,movement_table,2025-02-04,2025-0204/13-s214651-appendix-1-hampstead-heath-2324-annual-report-1.pdf,41,Rendered-page OCR
+2023/24,opening,expendable,769264,movement_table,2025-02-04,2025-0204/13-s214651-appendix-1-hampstead-heath-2324-annual-report-1.pdf,41,Rendered-page OCR
+2023/24,gains_losses,expendable,58170,movement_table,2025-02-04,2025-0204/13-s214651-appendix-1-hampstead-heath-2324-annual-report-1.pdf,41,Rendered-page OCR
+2023/24,closing,expendable,827434,movement_table,2025-02-04,2025-0204/13-s214651-appendix-1-hampstead-heath-2324-annual-report-1.pdf,41,Rendered-page OCR
+2024/25,opening,permanent,36025459,movement_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,42,OCR
+2024/25,expenditure,permanent,-203267,movement_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,42,OCR
+2024/25,gains_losses,permanent,2656718,movement_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,42,OCR
+2024/25,closing,permanent,38478910,movement_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,42,OCR
+2024/25,opening,expendable,827434,movement_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,42,OCR
+2024/25,gains_losses,expendable,46928,movement_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,42,OCR
+2024/25,closing,expendable,874362,movement_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,42,OCR
+2025/26,opening,permanent,38667859,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,"'Hampstead Heath Trust Fund'; opening is £188,949 above the 2024/25 closing permanent endowment (38,478,910); OCR"
+2025/26,income,permanent,230685,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,"'Hampstead Heath Trust Fund'; opening is £188,949 above the 2024/25 closing permanent endowment (38,478,910); OCR"
+2025/26,expenditure,permanent,-230685,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,"'Hampstead Heath Trust Fund'; opening is £188,949 above the 2024/25 closing permanent endowment (38,478,910); OCR"
+2025/26,gains_losses,permanent,3486130,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,"'Hampstead Heath Trust Fund'; opening is £188,949 above the 2024/25 closing permanent endowment (38,478,910); OCR"
+2025/26,closing,permanent,42153989,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,"'Hampstead Heath Trust Fund'; opening is £188,949 above the 2024/25 closing permanent endowment (38,478,910); OCR"
+2025/26,opening,investment_income_fund,916451,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,"New line 'Trust Fund – Investment Income' now inside endowment funds; opening £188,948 below the 2024/25 general fund (1,105,399); OCR"
+2025/26,income,investment_income_fund,1667622,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,"New line 'Trust Fund – Investment Income' now inside endowment funds; opening £188,948 below the 2024/25 general fund (1,105,399); OCR"
+2025/26,expenditure,investment_income_fund,-1466544,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,"New line 'Trust Fund – Investment Income' now inside endowment funds; opening £188,948 below the 2024/25 general fund (1,105,399); OCR"
+2025/26,closing,investment_income_fund,1117529,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,"New line 'Trust Fund – Investment Income' now inside endowment funds; opening £188,948 below the 2024/25 general fund (1,105,399); OCR"
+2025/26,opening,expendable,874362,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,'Barratt Bequest'; OCR
+2025/26,gains_losses,expendable,67058,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,'Barratt Bequest'; OCR
+2025/26,closing,expendable,941420,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,'Barratt Bequest'; OCR
+2019/20,closing,total,26244005,narrative,2021-05-26,2021-0526/13-s152906-a4-hampstead-heath-consolidated-redacted.pdf,12,"'Within the total funds held, £26,244,005 ... represent permanent and expendable endowment funds'"
+2020/21,closing,total,32924011,narrative,2022-06-15,2022-0615/12-s170858-a4-hampstead-heath-consolidated-2021-final.pdf,13,
+2021/22,closing,total,34358804,narrative,2023-05-17,2023-0517/13-s185753-a4-hampstead-heath-consolidated-2122-final-col-signed.pdf,12,"Narrative in the 2021/22 accounts; the table (p39) gives 34,551,690, and the 2022/23 accounts quote 2021/22 as 34,551,690"
+2021/22,closing,total,34551690,movement_table,2023-05-17,2023-0517/13-s185753-a4-hampstead-heath-consolidated-2122-final-col-signed.pdf,39,Total endowment funds
+2022/23,closing,total,34973312,narrative,2024-05-21,2024-0521/12a-s202700-signed-a4-hampstead-heath-2223-final.pdf,12,
+2023/24,closing,total,36852893,narrative,2025-02-04,2025-0204/13-s214651-appendix-1-hampstead-heath-2324-annual-report-1.pdf,11,
+2024/25,closing,total,39353272,narrative,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,11,
+2024/25,closing,total,40458671,movement_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,42,"Trust Fund 'Total funds' = endowment 39,353,272 + unspent income (general funds) 1,105,399"
+2025/26,closing,total,43095409,balance_sheet,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,34,Consolidated balance sheet 'Endowment funds' (excludes the investment income fund)
+2025/26,closing,total,44212938,movement_table,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,"'Total endowment funds' including the investment income fund 1,117,529"
+2025/26,closing,permanent,42153989,narrative,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,22,"'The Hampstead Heath Trust Fund has a total endowment fund balance of £42,153,989' (permanent only)"
+2013/14,contribution_cap,permanent,1171000,narrative,2014-09-15,2014-0915/07-s40470-appendix-1-hh-consolidated-2013-14.pdf,8,"'maximum contribution (£1,171,000) is set out in the Transfer order'"
+2014/15,contribution_cap,permanent,1157000,narrative,2015-09-21,2015-0921/10-s54615-a4-hampstead-heath-consolidated-2014-15-with-1314-restatemen.pdf,7,
+2015/16,contribution_cap,permanent,1185000,narrative,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,9,"Next year's accounts give £1,137,000 for 2016/17"
+2015/16,contribution_paid,permanent,1107144,narrative,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,9,"'a contribution of £1,107,144 was made in 2015/16 and the shortfall was funded from City's Cash'"
+2016/17,contribution_paid,permanent,1119739,narrative,2018-02-21,2018-0221/11-s91767-hampstead-heath-trustee-s-annual-report-appx-1.pdf,8,
+2017/18,contribution_paid,permanent,1075349,narrative,2018-11-28,2018-1128/15-s105801-a4-hampstead-heath-consolidated-2017-18-final.pdf,8,From the Permanent Endowment fund
+2018/19,contribution_paid,permanent,1136000,narrative,2020-01-22,2020-0122/05-s128211-a4-hampstead-heath-consolidated-2018-19-jgv2-bj.pdf,8,"'The maximum contribution of £1,136,000 for 2018/19... was met entirely from net income'"
+2019/20,contribution_paid,permanent,1262119,narrative,2021-05-26,2021-0526/13-s152906-a4-hampstead-heath-consolidated-redacted.pdf,13,"Permanent endowment part of £1,285,109 (rest from the Barratt expendable endowment); OCR"
+2020/21,contribution_paid,permanent,1336000,narrative,2022-06-15,2022-0615/12-s170858-a4-hampstead-heath-consolidated-2021-final.pdf,15,"Part of £1,361,163"
+2021/22,contribution_paid,permanent,1450000,narrative,2023-05-17,2023-0517/13-s185753-a4-hampstead-heath-consolidated-2122-final-col-signed.pdf,15,"Part of £1,482,422 (the same report also calls £1,482,422 the contribution 'from the permanent endowment')"
+2022/23,contribution_paid,permanent,1348896,narrative,2024-05-21,2024-0521/12a-s202700-signed-a4-hampstead-heath-2223-final.pdf,14,"Part of £1,375,547"
+2023/24,contribution_paid,permanent,1148059,narrative,2025-02-04,2025-0204/13-s214651-appendix-1-hampstead-heath-2324-annual-report-1.pdf,13,"Part of £1,175,309"
+2024/25,contribution_paid,permanent,1363658,narrative,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,13,"Part of £1,395,308"
+2025/26,contribution_paid,permanent,1466544,narrative,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,Expenditure from the investment income fund; OCR
+2013/14,investment_income,permanent,1349228,accounts,2014-09-15,2014-0915/07-s40470-appendix-1-hh-consolidated-2013-14.pdf,7,
+2014/15,investment_income,permanent,1331036,accounts,2015-09-21,2015-0921/10-s54615-a4-hampstead-heath-consolidated-2014-15-with-1314-restatemen.pdf,15,
+2019/20,investment_income,permanent,1494147,accounts,2021-05-26,2021-0526/13-s152906-a4-hampstead-heath-consolidated-redacted.pdf,29,OCR
+2020/21,investment_income,permanent,1560485,accounts,2022-06-15,2022-0615/12-s170858-a4-hampstead-heath-consolidated-2021-final.pdf,12,
+2021/22,investment_income,permanent,2025319,accounts,2024-05-21,2024-0521/12a-s202700-signed-a4-hampstead-heath-2223-final.pdf,40,Trust Fund total income (comparative in the 2022/23 accounts); rendered-page OCR
+2022/23,investment_income,permanent,1543905,accounts,2024-05-21,2024-0521/12a-s202700-signed-a4-hampstead-heath-2223-final.pdf,40,Rendered-page OCR
+2023/24,investment_income,permanent,1360948,accounts,2025-02-04,2025-0204/13-s214651-appendix-1-hampstead-heath-2324-annual-report-1.pdf,41,Rendered-page OCR
+2024/25,investment_income,permanent,1598446,accounts,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,42,OCR
+2025/26,investment_income,permanent,1898307,accounts,2026-10-27,2026-1027/12-s238631-appendix-1-hampstead-heath-2025-26.pdf,47,"Includes £230,685 grossed up for fees; OCR"
+2013/14,management_fees,permanent,179332,narrative,2014-09-15,2014-0915/07-s40470-appendix-1-hh-consolidated-2013-14.pdf,23,"Fund managers fees (plus performance fees £4,592, interest £4,538)"
+2014/15,management_fees,permanent,166418,narrative,2015-09-21,2015-0921/10-s54615-a4-hampstead-heath-consolidated-2014-15-with-1314-restatemen.pdf,22,Fund managers fees
+2015/16,management_fees,permanent,186308,narrative,2016-11-21,2016-1121/08-s71474-charity-report-appendix.pdf,22,"Fund managers fees (plus £4,263 performance fees, £4,203 interest; total 194,774 = expenditure 1,301,918 less contribution 1,107,144)"
+2023/24,opening,permanent,34204048,comparative_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,43,"Comparative table for 2023/24 printed in the 2024/25 accounts (checked against the page image): movements are 2024/25's, so they don't sum to the closing balance"
+2023/24,income,permanent,203267,comparative_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,43,"Comparative table for 2023/24 printed in the 2024/25 accounts (checked against the page image): movements are 2024/25's, so they don't sum to the closing balance"
+2023/24,expenditure,permanent,-203267,comparative_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,43,"Comparative table for 2023/24 printed in the 2024/25 accounts (checked against the page image): movements are 2024/25's, so they don't sum to the closing balance"
+2023/24,gains_losses,permanent,2656718,comparative_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,43,"Comparative table for 2023/24 printed in the 2024/25 accounts (checked against the page image): movements are 2024/25's, so they don't sum to the closing balance"
+2023/24,closing,permanent,36025459,comparative_table,2025-10-21,2025-1021/09-s224392-appendix-1-hampstead-heath-annual-report-2024-25.pdf,43,"Comparative table for 2023/24 printed in the 2024/25 accounts (checked against the page image): movements are 2024/25's, so they don't sum to the closing balance"

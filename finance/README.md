@@ -15,6 +15,7 @@ April–March.
 | `swimming-capital.csv` | Capital projects: Swimming Facilities Safety, Access & Security Improvements, and Lido photovoltaic panels |
 | `heath-costs.csv` | Hampstead Heath-wide staff costs: salaries, NI, pension, totals and average headcount from the annual accounts (2017/18–2025/26), plus Direct/Indirect Employees budgets, projections and actuals from revenue reports |
 | `endowment.csv` | Hampstead Heath Trust Fund endowment value, investment income, gains and the permitted contribution to running costs (2021/22–2026/27) |
+| `endowment-history.csv` | Trust Fund endowment movement tables from each year's accounts 2013/14–2025/26 (opening, income, expenditure, transfers, gains/losses, closing by fund), totals stated elsewhere, payments to Heath running costs, Transfer Order caps, investment income and fees; anomalies explained in `note` and drawn by `--chart endowment` |
 | `cwp.csv` | Cyclical Works Programme project lists: 2020/21 actual list, 2021/22 deferred and reserve lists, 2026/27 project list (from `scripts/extract-cwp.py`; notes in [cwp.md](cwp.md)) |
 | `city-contribution.csv` | City's Cash / City's Estate funding of Hampstead Heath: amounts received (accounts 2016/17–2025/26), Total Net Expenditure budgets and outturns, the 2026/27 grant and its reconciliation, one-off NECR allocations, and City's Estate by-committee figures, with the exact wording and fund name each paper uses (notes in [funding-model.md](funding-model.md)) |
 | `external-grants.csv` | External grants, donations and crowdfunding (cricket boards, CIL, City Bridge Trust, ponds donations, Heath Hands, HW&QP), plus internal City funding of the athletics track for comparison (`funder_type` = `City internal`) |
@@ -93,6 +94,29 @@ Budget tables in £000 are converted to pounds; brackets (net expenditure) are d
   non-public part of the meeting, so no final cost is published in these papers.
   Staff and other revenue costs (e.g. the £144k Ponds Project education programme)
   are not in the capitalised figure.
+
+## Endowment consistency
+
+Each year's own fund movement table adds up, and from 2015/16 to 2018/19 the
+endowment's "expenditure" equals the payment to the Heath plus investment fees to the
+pound. The anomalies are:
+
+- **2014/15 restatement:** the opening permanent endowment is £310,643 below the
+  2013/14 closing figure, because £684,493 was split out as an expendable endowment
+  (Barratt bequest) and prior figures were restated.
+- **2014/15 draw on capital:** £336,847 was taken from the permanent endowment
+  "towards the operational costs" (allowed by the Transfer Order).
+- **2018/19 transfer:** £166,821 of surplus income was transferred to unrestricted funds.
+- **2021/22 narrative:** the text says £34,358,804 of endowment funds; the table (and
+  the next year's accounts) say £34,551,690.
+- **2023/24 comparative in the 2024/25 accounts:** the 2023/24 column reuses 2024/25
+  movements (£203,267 fees, £2,656,718 gains), so it does not add up (checked against
+  the page image).
+- **2025/26:** the opening permanent endowment is £188,949 above the 2024/25 closing,
+  and unspent investment income (£1.12m) is now counted inside "Total endowment funds"
+  (£44.21m); the balance sheet gives £43.10m and the narrative £42.15m (permanent only).
+- **Fees:** from 2022/23 investment management fees are charged to the permanent
+  endowment's capital rather than met from its income.
 
 ## Known contradictions and gaps
 
