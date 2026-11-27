@@ -38,6 +38,69 @@ data is in [`cwp.csv`](cwp.csv), extracted with
   - 2024/25: Men's Pond jetty repairs £32k and Ladies' Pond showers/kitchen £57k
     cited as CWP spend.
 
+## Timing, earlier lists and the programme cycle
+
+**How the cycle works.** Until 2023/24 the CWP was an *annual bid*. It was called the
+"Additional Works Programme" until 2015/16 and the "Cyclical Works Programme" from
+2016/17. Each year:
+
+1. The City Surveyor drafts a provisional list for year N+1 from 20-year forward
+   maintenance plans ("work items are initially assessed on the basis of condition,
+   which places the work item into the appropriate year", 2014-0414/14).
+2. The list is previewed to this committee in spring or summer of year N.
+3. It goes to the Corporate Asset Sub-Committee in the autumn.
+4. The Resource Allocation Sub-Committee approves it in January, for works from
+   April of year N+1.
+
+So each list is a plan for one financial year. The 2021/22 and 2026/27 lists in the
+maintenance chart are simply the two Heath-level lists found with full item
+detail; they don't mark a five-year cycle.
+
+**Later changes:**
+- **2018 onwards:** the programme is managed as a "three-year rolling programme"
+  (2018-1128/13; 2023-0717/08; 2024-0710/08).
+- **2020:** Covid cut the 2021/22 bid so that delayed works could catch up, and a
+  "new CWP approach" was planned for 2022/23 (2021-0224/11).
+- **2024/25:** a "City Estate" five-year CWP started, with backlog funding "to be
+  spent over the next five years" (2024-1022/07). 2026/27 is its Year 3.
+
+**When works actually happen.** No list records completion dates. The evidence is
+indirect:
+- **Slippage reports:** for example, "£200,000 works due to be completed in 2016/17
+  now scheduled to complete in 2018/19, and cafeteria/Lido works originally expected
+  to complete in 2017/18 now scheduled for completion in 2018/19" (2018-0905/10).
+- **Rephasing in outturns:** £193k underspend in 2022/23 "in connection with works
+  on the Men's Bathing Pond"; £418k over in 2023/24; £363k over in 2024/25,
+  including Men's Pond jetty (£32k) and Ladies' Pond showers/kitchen (£57k); the
+  backlog in 2025/26.
+- **Items reappearing year after year:**
+  - Lido information centre fire alarm: £36,000 in the 2020/21 list, deferred in
+    2021/22 (£36,100), £55k in Year 2 (2025/26) and still £55k in the 2026/27 list.
+  - Lido landlord's lighting and power rewire: £30k on the 2021/22 reserve list,
+    £180k in 2026/27.
+  - Lido fabric repairs: a phased programme, bid at £100k (2015/16), £60k
+    (2017/18), £120k (2018/19) and £36k (2025/26).
+- **Spot reports:** for example, the Lido café works "scheduled for completion
+  during the first week of May" 2015 (HHCC minutes, 2015-0323/03b), and the Ladies'
+  Pond water supply upgrade started under the Additional Works Programme in 2015
+  (2015-0323/08).
+
+**Earlier lists found in the 2014–2018 papers.** These are bid or preview lists, not
+records of what was done.
+
+| Year | Paper | Swimming items (£) |
+| --- | --- | --- |
+| 2015/16 | 2014-0414/14 appendix (provisional AWP) | Lido fabric repairs 100,000; Lido booster set 3,000; Mixed Pond sewage pumps 8,000, toilet refurbishment 7,500, decorations 1,000; Men's Pond sewage pump 8,000, wall pointing 1,500, decorations 1,000, lighting 1,000 |
+| 2016/17 | 2015-0720 late paper (AWP 2016/17, image, OCR; pond items may be missed) | Lido decorations 10,000; Lido pool water 18,000 |
+| 2017/18 | 2016-0718/11 appendix A (CWP bid) | Lido fabric 60,000, external/internal decorations 38,500, heating 17,000, turnstile 7,500; Men's Pond external 20,000; Highgate Ponds fencing 26,500 + Millfield Lane 9,000; Mixed Pond external 7,000, flooring 3,500 |
+| 2018/19 | 2017-0717/15 appendix A (CWP bid) | Lido fabric repairs 120,000; Men's Pond lifeguard hut external decorations 2,000; Mixed Pond decking 3,000 |
+
+Totals approved for the whole committee (Heath, Highgate Wood and Queen's Park):
+£0.78m (2014/15), £0.6m (2016/17) and £1m (63 projects, 2017/18). No 2019/20 bid or
+2022/23–2025/26 Heath item lists were found. The papers report actual CWP spend only
+as outturn totals ([city-contribution.csv](city-contribution.csv), `cwp_expenditure`,
+2018/19–2025/26).
+
 ## 2026/27 by site (`charts/cwp-2026-27.png`)
 
 | Site | £k | Share | Main items |

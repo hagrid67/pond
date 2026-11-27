@@ -270,6 +270,26 @@ the CSVs under [finance/](../finance/README.md).
   Against later totals that include the expendable fund, the £28.87m base is about
   £0.37m (1.3%) low, so the inflation lines would end about 1.3% higher.
 
+### CWP timing and cycle
+
+> I note that the CWP costs appearing in the "swimming buildings" chart are for 21/22
+> and 26/27 which are 5y apart. Is there any indication of when these works are
+> actually performed? Is there any CWP information available in earlier years? Does
+> it run for a 5y cycle?
+
+- **The five-year gap is coincidence:** those are just the two Heath lists found
+  with full item detail.
+- **Cycle:** the CWP was an annual bid (each list is for the coming financial year,
+  drawn from 20-year maintenance plans), then a three-year rolling programme from
+  about 2018, then a City Estate five-year programme from 2024/25 (2026/27 is
+  Year 3).
+- **When works happen:** no list gives completion dates. Rephasing, slippage and
+  repeat items show many works happen a year or more late. For example, the Lido
+  fire alarm (£36k) was listed in 2020/21 and is still on the 2026/27 list (£55k).
+- **Earlier lists:** bid lists for 2015/16, 2016/17, 2017/18 and 2018/19 were found
+  in the 2014–2018 papers. Details are in
+  [finance/cwp.md](../finance/cwp.md#timing-earlier-lists-and-the-programme-cycle).
+
 ### This log
 
 > If you haven't already, please record the my prompts / queries and your textual
