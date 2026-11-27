@@ -318,6 +318,26 @@ the CSVs under [finance/](../finance/README.md).
     2021/22 reserve list.
   - Lido fabric repairs: £100k → £60k → £120k → £36k.
 
+### Pond aerators
+
+> Can you find anything related to the replacement / refurbishment of the pond
+> aerators? I believe they have been recently replaced across all the ponds; I think
+> the men's was completed early this year.
+
+- **Original aerators:** installed in all ponds by the Ponds Project (2016). The
+  Mixed Pond's unit wasn't working by 2020 (power supply).
+- **Replacements:** new diffuser systems went in at the Ladies' Pond first (by April
+  2025), then the Men's, Mixed and Hampstead No. 2 Ponds at the end of November
+  2025. All three bathing ponds, Hampstead No. 2 and the Model Boating Pond had them
+  by April 2026.
+- **Men's Pond:** Oct 2026 reports ducting across the Men's/Boating Pond causeway
+  for a further diffused system. The Ladies' Pond had defective diffusers repaired
+  in Aug 2026.
+- **Funding:** from the Heath's local risk budget, including a £53k carry-forward
+  "to replace the Pond Aerators" (2024/25 to 2025/26). No total cost is given.
+- **Details:**
+  [finance/commentary.md](../finance/commentary.md#pond-aerators)
+
 ### This log
 
 > If you haven't already, please record the my prompts / queries and your textual

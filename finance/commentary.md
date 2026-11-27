@@ -183,6 +183,37 @@ increase.
   a sergeant, a Health & Safety Manager and an arborist). It also notes plans to
   review the swimming staffing model and "regularise casual working".
 
+## Pond aerators
+
+Aeration is funded from the Heath's own (local risk) budget, not the City Surveyor's
+CWP, so it doesn't appear in the CWP lists.
+
+| When | What the papers say | Source |
+| --- | --- | --- |
+| 2016 | Ponds Project: "Aerators have been installed at each of the ponds", with electrical control cabinets | 2016-1121/09 p3; 2017-0515/15 appendix p1 |
+| Feb 2020 | Swimming Review project 16: "Connect the 3-phase aerator at the Mixed Bathing Pond from the Hampstead Heath Ponds Project" | 2020-0311/06 p2 |
+| Nov 2020 | Aeration "in place on all the bathing ponds but is not currently functioning at the Hampstead Mixed Bathing Pond due to power supply issues"; the Ladies' Pond also has mobile splash units | 2020-1125/11 p14 |
+| 2022 | Hot summer: "a network of floating aerators" and "splash pumps" used against algae | 2022-1005/05 p3 |
+| 2022/23 | Overspend partly from "purchases of ... ponds aerators" (within £126k of project spend) | 2023-0208/07 p3 |
+| 2023 | Work programme: "Review provision of Aerator for the Ponds ... New areators need to be considered" | 2023-0717/05 p4 |
+| Nov 2023 | Risk register: new aeration equipment planned "by Spring 2024" | 2023-1129/11 p12 |
+| May 2024 | Contractor being selected "to install new aeration equipment at the Ladies' Pond, Men's Pond, and Hampstead Number 2 Pond"; new diffuser systems planned by June 2024 | 2024-0521/08a p5 |
+| Oct 2024 | "A new diffuser system will be installed in the Ladies Pond" | 2024-1022/05 p15 |
+| Apr 2025 | Ladies' diffuser system "has been installed"; a new or refurbished system is "also needed at the Men's Pond, and a new system at the Mixed Pond" | 2025-0520/11 p22 |
+| Jul 2025 | 2024/25 underspend carry-forward: "£53,000 to replace the Pond Aerators" (added to the 2025/26 budget as "24-25 Carry Forward to support pond aerators 53") | 2025-0716/08 p4; 2026-0714/10 appendix 1 p1 |
+| Sep–Oct 2025 | Funding confirmed for the Men's, Mixed and Hampstead No. 2 systems. The Ladies' system is "working well", but the pond closed from 27 Sept for blue-green algae (low water after three heatwaves) | 2025-1021/07 p28; 2025-1021/05 p8 |
+| Feb 2026 | "New aeration systems were installed at the Men's, Mixed and Hampstead No.2 Ponds at the end of November" 2025; diffused aeration also on the Model Boating Pond | 2026-0203/07 p3, p9 |
+| Apr 2026 | Risk register: diffuser systems "installed at all three swimming ponds, Hampstead No. 2, and the Model Boating Pond" | 2026-0512/11 p32 |
+| Aug–Oct 2026 | Ladies' Pond closure: "repairs to defective diffusers"; reopened 3 Sept. Men's Pond: "Ducting has been installed on the causeway between the men's and boating ponds to facilitate the fitting of a diffused aeration system ... to improve dissolved oxygen levels in the men's pond" | 2026-1027/04 p3, p9 |
+
+- **Order of the replacements:** the Ladies' Pond first (by April 2025), then the
+  Men's, Mixed and Hampstead No. 2 Ponds at the end of November 2025.
+- **Men's Pond in 2026:** the October 2026 report describes ducting across the
+  causeway for a further (or relocated) diffused system to improve oxygen levels.
+  The papers don't say whether it has been commissioned.
+- **Cost:** the only stated figure is the £53k carried forward. No total cost or
+  per-pond cost is given.
+
 ## Endowment and investment income
 
 The Hampstead Heath Trust Fund was endowed with £15m in 1989. Its income
