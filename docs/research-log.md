@@ -402,7 +402,7 @@ the CSVs under [finance/](../finance/README.md).
 - **Not images after all:** the 2016/17–2019/20 schedules have extractable text;
   they had been missed because their row labels differ ("Court Hourly Charge",
   "Reserved match pitch - Parliament Hill, weekends", "Day Ticket - Adults").
-- **`finance/topics/fees.csv`:** 60 verified points.
+- **`finance/topics/fees.csv`:** 59 verified points.
   - Tennis adult court hour: £6.50 (2013/14) → £11.10 (2025/26).
   - Parliament Hill reserved pitch: £92.50 → £126.
   - Track session ticket: £3.50 (2015/16) → £5.40.
