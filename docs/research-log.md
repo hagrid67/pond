@@ -364,6 +364,37 @@ the CSVs under [finance/](../finance/README.md).
 - **Details:** [finance/angling.md](../finance/angling.md) and
   [finance/angling.csv](../finance/angling.csv).
 
+### Other facilities and activities
+
+> What financial information can you find relating to the following: the Golders
+> Hill Park Zoo; tennis courts; bowling; running track; activities on the heath like
+> the rugby club, quidditch, football clubs etc; litter bins (I believe many were
+> removed during covid); general grounds care like mowing; treecare; playgrounds;
+> outdoor gym / trimtrail; path maintenance / improvement / creation / removal …
+> Search all the years available locally. Suggest whether there is sufficient
+> information to chart the timeline, or make a comparison between the different
+> activities / facilities.
+
+- **Method:** `scripts/topic-finance.py` scans every HHHWQP paper (2014–2026) and
+  the CWP lists. It writes raw evidence to `finance/topics/<topic>.csv`, with 81
+  curated, page-checked figures in `finance/topics/key-figures.csv` and a summary
+  for each topic.
+- **Highlights:**
+  - Zoo: £120k a year running budget (2022).
+  - Bowling green: cost £40k a year against £2.7k income (2010), so it was leased
+    to the club.
+  - Athletics track: £290k (2004) and £2m + £397k (2021–24); lifecycle resurfacing
+    £230k every 10 years.
+  - Bins were removed in the 2020 lockdown, and the Heath moved to 9 strategic waste
+    points.
+  - Grounds maintenance non-staff budget is £65–87k, with +£102k in 2025/26 "to
+    bring Hampstead up to standard".
+  - OPM: £14,300 for 428 nests (2019).
+  - Outdoor gym: a single £10k Camden grant (2017/18).
+- **Comparison:** running costs can't be compared, because staff costs aren't split
+  by facility. Fees (tennis, pitches, track) and CWP building items can be compared
+  and charted. Details: [finance/topics/README.md](../finance/topics/README.md).
+
 ### This log
 
 > If you haven't already, please record the my prompts / queries and your textual

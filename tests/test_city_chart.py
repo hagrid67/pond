@@ -150,3 +150,12 @@ def test_cwp_timeline_tracks_items_across_lists() -> None:
     assert [fabric[y][0][1] for y in ('2015/16', '2017/18', '2018/19', '2025/26')] == [100000, 60000, 120000, 36000]
     assert '2019/20' not in list_years and '2022/23' not in list_years
     assert any(e[1] == 'Jetty & decking' and e[2] == 'completed' for e in events)
+
+
+def test_topic_finance_fiscal_year_uses_april_start() -> None:
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('topic_finance', city_chart.REPO_ROOT / 'scripts' / 'topic-finance.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.fiscal_year('2026-02-03') == '2025/26'
+    assert module.fiscal_year('2026-05-12') == '2026/27'
