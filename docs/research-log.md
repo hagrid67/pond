@@ -433,8 +433,22 @@ the CSVs under [finance/](../finance/README.md).
   PAYG +25% then +20%; season +65% then +39%.
 - **Estimates:** tennis, pitch and track session/hire 2026/27 values are estimates
   (+4.5%), because the 2026/27 fee table is not public.
-- **Against RPI:** pond PAYG was below RPI until the 2020 doubling. Track, tennis
-  and the Lido ran above RPI throughout.
+- **Growth to 2026/27, compared with RPI from each series' first year:**
+  - Above RPI:
+    - ponds PAYG ×2.50 (RPI ×1.71), all from the 2020 doubling;
+    - Lido off-peak ×2.50 (×1.71);
+    - track season ×2.50 (×1.66, from the £150 step);
+    - angling ×3.00 (×1.42);
+    - tennis ×1.78 (×1.66);
+    - Lido season ×1.80 (×1.71).
+  - About level: track session ×1.61 (×1.61).
+  - Below RPI:
+    - ponds season ×1.37 (×1.71);
+    - Lido peak ×1.60 (×1.71);
+    - pitch hire ×1.42 (×1.66);
+    - track meeting hire ×1.36 (×1.53).
+  - The chart's RPI lines are rebased to the pond tickets only, so other series
+    should be compared with RPI by growth, as here, not by line height.
 
 ### This log
 
