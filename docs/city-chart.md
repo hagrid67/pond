@@ -276,3 +276,19 @@ only the shared `--figsize`, `--output` and `--show` options (`costs` and
 - **Checks:** `endowment_checks` tests that each movement table adds up, that each
   closing balance equals the next year's opening, and that narrative/balance-sheet totals
   match the table; the anomalies are listed under the chart.
+
+### CWP timeline (`--chart cwp-timeline`)
+
+- **Output:** `charts/cwp-timeline.png`, from `finance/cwp.csv` and `finance/cwp-events.csv`.
+- **Rows:** swimming and pond items grouped by site (Lido, Men's, Mixed and Ladies'
+  Ponds, pond infrastructure). Items are matched across years by the regexes in
+  `CWP_TRACKS`. Untracked swimming items are counted in an "other items" row.
+- **Markers:**
+  - The list type: open circle = bid, filled = approved or planned, triangle =
+    deferred, square = reserve, diamond = 2025/26 forecast.
+  - The estimate (£k) is shown above each marker, and the % change between
+    consecutive single-item appearances.
+- **Events:** green stars for completions and reported spend, a green triangle for
+  started, a red cross for slipped or rephased.
+- **Gaps:** hatched columns for years with no item list; 2025/26 is shaded as
+  forecast only.

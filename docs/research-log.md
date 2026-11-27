@@ -290,6 +290,34 @@ the CSVs under [finance/](../finance/README.md).
   in the 2014–2018 papers. Details are in
   [finance/cwp.md](../finance/cwp.md#timing-earlier-lists-and-the-programme-cycle).
 
+### CWP lists and timeline chart
+
+> Yes please add them to the CWP csv and provide a CWP timeline chart in addition to
+> the existing ones. Try to indicate where information is missing, or where items
+> have been moved between years, when items are introduced, when their estimate or
+> budget changes, and where possible, when they are completed.
+
+- **`cwp.csv`:** now has seven lists (608 items). The 2015/16–2018/19 lists come
+  from a new column parser in `extract-cwp.py`; all 17 printed subtotals match. The
+  2016/17 list is OCR'd.
+- **`cwp-events.csv`:** 13 dated pieces of evidence from outside the lists:
+  - 2025/26 forecasts;
+  - Lido café works due to finish May 2015;
+  - Lido roof works started March 2018;
+  - café/Lido works slipped to 2018/19;
+  - Covid delays in 2020;
+  - Men's Pond works rephased in 2022/23;
+  - Men's Pond jetty (£32k) and Ladies' showers/kitchen (£57k) spent in 2024/25;
+  - jetty completed November 2025.
+- **`--chart cwp-timeline`:** shows these items and events by year.
+- **Examples:**
+  - The Lido info-centre fire alarm went £36k (2020/21) → deferred (2021/22) →
+    £55k (2025/26 forecast and the 2026/27 list).
+  - The Lido rewire went £30k (2021/22 reserve) → £180k (2025/26, 2026/27).
+  - Men's Pond changing-enclosure sewage pump: £8k bid in 2015/16, £25k on the
+    2021/22 reserve list.
+  - Lido fabric repairs: £100k → £60k → £120k → £36k.
+
 ### This log
 
 > If you haven't already, please record the my prompts / queries and your textual

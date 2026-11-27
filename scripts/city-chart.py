@@ -9,6 +9,7 @@ fiscal year, from finance/swimming-income.csv, flagging contradictory restatemen
 --chart maintenance: cyclical works for swimming buildings, 2021/22 deferred/reserve lists vs 2026/27 list.
 --chart staff: Heath staff costs (salaries, NI, pension) with swimming staff costs and an estimate.
 --chart cwp: Cyclical Works Programme list by site, with a project breakdown pie for each site.
+--chart cwp-timeline: swimming-related CWP items across the 2015/16-2026/27 lists, with slippage and completions.
 --chart contribution: City's Cash / City's Estate funding of the Hampstead Heath charity by year.
 --chart endowment: Hampstead Heath Trust Fund endowment value, income, payouts and consistency checks.
 --chart dams: Hampstead Heath Ponds Project (dam safety works, 2013-2017): budget history and spend.
@@ -50,13 +51,14 @@ CHART_OUTPUTS = {
     'staff': 'heath-staff-costs.png',
     'cwp': 'cwp-2026-27.png',
     'contribution': 'city-contribution.png',
+    'cwp-timeline': 'cwp-timeline.png',
     'dams': 'ponds-project-dams.png',
     'endowment': 'endowment-history.png',
 }
 DEFAULT_FIGSIZES = {
     'sankey': (18.0, 10.0), 'income': (14.0, 13.0), 'costs': (14.0, 10.0), 'per-swim': (12.0, 9.0),
     'capital': (14.0, 10.0), 'maintenance': (12.0, 6.5), 'staff': (14.0, 8.0),
-    'cwp': (22.0, 15.0), 'contribution': (14.0, 8.0), 'dams': (14.0, 11.0), 'endowment': (15.0, 14.0),
+    'cwp': (22.0, 15.0), 'contribution': (14.0, 8.0), 'cwp-timeline': (17.0, 19.0), 'dams': (14.0, 11.0), 'endowment': (15.0, 14.0),
 }
 SOURCE_NOTE = (
     'Source: City of London, Hampstead Heath, Highgate Wood & Queen\'s Park Committee, 3 Feb 2026 — '
@@ -1190,6 +1192,198 @@ def parse_figsize(value: str) -> tuple[float, float]:
     return width, height
 
 
+# --- CWP timeline (--chart cwp-timeline) -------------------------------------------------------
+
+CWP_TIMELINE_YEARS = tuple(f'{y}/{(y + 1) % 100:02d}' for y in range(2015, 2027))
+# (site, track label, regex on the item text). Items are matched to the first track whose regex matches.
+CWP_TRACKS = (
+    ('Lido', 'Lido fabric repairs', r'LIDO FABRIC'),
+    ('Lido', 'Lido info centre fire alarm', r'FIRE ALARM.*LIDO INFO'),
+    ('Lido', "Landlord's lighting & power rewire", r'Lido.*LANDLORDS LIGHTING & POWER REWIRE'),
+    ('Lido', 'Roller shutters', r'Lido.*ROLLER SHUTTER'),
+    ('Lido', 'Decorations (Lido)', r'Lido.*DECORATIONS \(LIDO\)'),
+    ('Lido', 'External/internal decorations', r'Lido.*EXTERNAL/INTERNAL DECORATIONS$'),
+    ('Lido', 'Booster set (poolside)', r'Lido.*BOOSTER SET'),
+    ('Lido', 'Pool water system', r'Lido.*POOL WATER'),
+    ('Lido', 'Hot water boilers & plant', r'Lido.*HOT WATER'),
+    ('Lido', 'Changing room refurbishment', r'Lido.*CHANGING ROOM REFURBISHMENT'),
+    ('Lido', 'Heating distribution', r'Lido.*HEATING DISTRIBUTION'),
+    ('Lido', 'Security alarm', r'Lido.*SECURITY ALARM'),
+    ('Lido', 'Café works', r'Lido.*(Café|CAFE)'),
+    ("Men's Pond", 'Jetty & decking', r'JETTY'),
+    ("Men's Pond", 'Sewage pump (changing enclosure)', r'Mens Bathing.*SEWAGE PUMP'),
+    ("Men's Pond", 'Drainage overhaul (Highgate Ponds)', r'Highgate Ponds.*DRAINAGE OVERHAUL'),
+    ("Men's Pond", 'Toilets roof', r"(Pond Toilets.*ROOF|Highgate Ponds - ROOF REPLACEMENT|Men's Bathing Pond - ROOF)"),
+    ("Men's Pond", 'Toilets decorations', r"(Mens|Men's) Bathing Pond Toilets - (EXTERNAL|INTERNAL) DECORATIONS"),
+    ("Men's Pond", 'Changing enclosure decorations', r'Changing Enclosure - (EXTERNAL|INTERNAL)'),
+    ("Men's Pond", 'Life Buoys & lifeguard hut', r'(Life Buoys|Lifeguards Hut)'),
+    ("Men's Pond", 'Fencing (Highgate Ponds)', r'Highgate Ponds.*FENCING'),
+    ('Mixed Pond', 'Decorations', r'Mixed Bathing.*DECORATIONS'),
+    ('Mixed Pond', 'Sewage pumps & toilets', r'Mixed Bathing.*(SEWAGE|TOILET)'),
+    ('Mixed Pond', 'Fencing', r'Mixed Bathing.*FENCING'),
+    ('Mixed Pond', 'Decking & flooring', r'Mixed Bathing.*(DECKING|FLOORING)'),
+    ("Ladies' Pond", 'External decoration', r'Ladies Bathing.*DECORATION'),
+    ("Ladies' Pond", 'Pool lift', r'Ladies Bathing.*POOL LIFT'),
+    ("Ladies' Pond", 'Showers & kitchen (Ladies\')', r'$^'),
+    ("Ladies' Pond", 'Pond facility refurbishment (Kenwood)', r'$^'),
+    ('Pond infrastructure', 'Desilting (ponds)', r'DESILTING \((SMALL|ALL) PONDS\)'),
+    ('Pond infrastructure', 'Test inlet/outlet pipes & valves', r'TEST OF ALL INLET'),
+    ('Pond infrastructure', 'Valve replacement (all ponds)', r'VALVE REPLACEMENT'),
+)
+CWP_LIST_STYLE = {  # list -> (marker, face colour, edge colour, legend label)
+    'bid_list': ('o', 'white', '#2171b5', 'Bid / provisional list (2015/16–2017/18)'),
+    'actual_list': ('o', '#2171b5', '#2171b5', 'Approved "actual list" (2018/19, 2020/21)'),
+    'deferred_list': ('v', '#fd8d3c', '#d94801', '2021/22 deferred (not funded)'),
+    'reserve_list': ('s', 'white', '#969696', '2021/22 reserve list (not funded)'),
+    'forecast': ('D', '#bcbddc', '#54278f', '2025/26 five-year programme forecast'),
+    'project_list': ('o', '#08306b', '#08306b', '2026/27 project list (planned, underway)'),
+}
+CWP_EVENT_STYLE = {  # event -> (marker, colour, legend label)
+    'completed': ('*', '#238b45', 'Completed (reported)'),
+    'spent': ('*', '#74c476', 'Spend reported in outturn'),
+    'started': ('>', '#238b45', 'Started on site (reported)'),
+    'slipped': ('X', '#d62728', 'Slipped / delayed (reported)'),
+    'rephased': ('X', '#d62728', None),
+}
+
+
+def cwp_track(item: str):
+    for site, label, pattern in CWP_TRACKS:
+        if re.search(pattern, item):
+            return site, label
+    return None
+
+
+def cwp_timeline_series(rows, events):
+    """Return ({(site, track): {year: [(list, value)]}}, {site: {year: (n, total)}} untracked, events, years with lists)."""
+    tracked, other, list_years = {}, {}, set()
+    swimming = set(CWP_SWIMMING)
+    for r in rows:
+        year, item, value = r['fiscal_year'], r['item'], int(r['value_gbp'])
+        list_years.add(year)
+        key = cwp_track(item)
+        if key:
+            tracked.setdefault(key, {}).setdefault(year, []).append((r['list'], value))
+        elif cwp_site(item) in swimming:
+            n, total = other.setdefault(cwp_site(item), {}).get(year, (0, 0))
+            other[cwp_site(item)][year] = (n + 1, total + value)
+    timeline_events = []
+    labels = {label: site for site, label, _ in CWP_TRACKS}
+    for e in events:
+        value = int(e['value_gbp']) if e['value_gbp'] else None
+        if e['event'] == 'forecast' and e['track'] in labels:
+            tracked.setdefault((labels[e['track']], e['track']), {}).setdefault(e['fiscal_year'], []).append(
+                ('forecast', value))
+        else:
+            timeline_events.append((e['fiscal_year'], e['track'], e['event'], value, e['note']))
+    return tracked, other, timeline_events, list_years
+
+
+def draw_cwp_timeline(rows, events, figsize) -> plt.Figure:
+    tracked, other, timeline_events, list_years = cwp_timeline_series(rows, events)
+    years = CWP_TIMELINE_YEARS
+    x = {y: i for i, y in enumerate(years)}
+    sites = ('Lido', "Men's Pond", 'Mixed Pond', "Ladies' Pond", 'Pond infrastructure')
+    layout, y = [], 0
+    for site in sites:
+        layout.append(('header', site, y)); y += 1
+        for s_, label, _ in CWP_TRACKS:
+            if s_ == site and ((site, label) in tracked or any(t == label for _, t, *_ in timeline_events)):
+                layout.append(('track', (site, label), y)); y += 1
+        if site in other:
+            layout.append(('other', site, y)); y += 1
+        y += 0.4
+    row_y = {key: yy for kind, key, yy in layout if kind != 'header'}
+    fig, ax = plt.subplots(figsize=figsize)
+    forecast_year = '2025/26'
+    for year in years:
+        if year not in list_years and year != forecast_year:
+            ax.axvspan(x[year] - 0.5, x[year] + 0.5, facecolor='#e5e5e5', zorder=0, hatch='///',
+                       edgecolor='#cccccc', lw=0)
+            ax.text(x[year], y - 0.2, 'no item list\nfound', ha='center', va='bottom', fontsize=8.5, color='#525252')
+    ax.axvspan(x[forecast_year] - 0.5, x[forecast_year] + 0.5, facecolor='#efedf5', zorder=0)
+    ax.text(x[forecast_year], y - 0.2, 'forecast only\n(no buildings\nnamed)', ha='center', va='bottom',
+            fontsize=8.5, color='#54278f')
+    for kind, key, yy in layout:
+        if kind == 'header':
+            ax.text(-0.55, yy, key, ha='right', va='center', fontsize=11, fontweight='bold',
+                    color=CWP_COLORS.get(key, '#525252'))
+            ax.axhline(yy + 0.5, color='#d9d9d9', lw=0.6, zorder=0)
+        elif kind == 'other':
+            ax.text(-0.55, yy, 'other items (n, £k)', ha='right', va='center', fontsize=9, color='#737373',
+                    style='italic')
+            for year, (n, total) in other[key].items():
+                ax.text(x[year], yy, f'{n} · £{total / 1e3:.0f}k', ha='center', va='center', fontsize=8,
+                        color='#737373')
+        else:
+            ax.text(-0.55, yy, key[1], ha='right', va='center', fontsize=9.5)
+            points = []
+            for year, entries in sorted(tracked.get(key, {}).items()):
+                if year not in x:
+                    continue
+                for j, (lst, value) in enumerate(entries):
+                    marker, face, edge, _ = CWP_LIST_STYLE[lst]
+                    dx = (j - (len(entries) - 1) / 2) * 0.22
+                    ax.scatter(x[year] + dx, yy, marker=marker, s=90, facecolor=face, edgecolor=edge, lw=1.6, zorder=4)
+                    if value:
+                        ax.text(x[year] + dx, yy - 0.32, f'{value / 1e3:g}k', ha='center', va='bottom', fontsize=7.5)
+                single = entries[0][1] if len(entries) == 1 else None
+                points.append((x[year], single, [lst for lst, _ in entries]))
+            if len(points) > 1:
+                ax.plot([p[0] for p in points], [yy] * len(points), color='#9ecae1', lw=1.5, zorder=2)
+                for (x0, v0, _), (x1, v1, _) in zip(points, points[1:]):
+                    if v0 and v1 and v0 != v1:
+                        change = (v1 - v0) / v0 * 100
+                        ax.text((x0 + x1) / 2, yy + 0.08, f'{change:+.0f}%', ha='center', va='bottom', fontsize=7.5,
+                                color='#d62728' if change > 0 else '#238b45', fontweight='bold')
+    track_rows = {key[1]: yy for key, yy in row_y.items() if isinstance(key, tuple)}
+    for year, track, event, value, note in timeline_events:
+        marker, color, _ = CWP_EVENT_STYLE[event]
+        if track in track_rows:
+            yy, xx = track_rows[track], x[year] + (0.2 if event == 'started' else 0.3)
+        elif track.startswith('Lido'):
+            yy, xx = track_rows.get('Café works', 0), x[year] + 0.3
+        elif track.startswith("Men's Pond"):
+            yy, xx = layout[[k for _, k, _ in layout].index("Men's Pond")][2], x[year]
+        else:
+            yy, xx = -0.55, x[year]
+        ax.scatter(xx, yy, marker=marker, s=170 if marker == '*' else 90, color=color, zorder=5,
+                   edgecolor='white' if marker == '*' else color, lw=0.6)
+        short = {'completed': 'done', 'spent': f'£{(value or 0) / 1e3:g}k spent', 'started': 'started',
+                 'slipped': 'slipped', 'rephased': 'rephased'}[event]
+        if track == 'All sites':
+            short = 'Covid: works delayed'
+        elif track.startswith('Lido (') or track.startswith("Men's Pond ("):
+            short = {'slipped': 'café/Lido works slipped to 2018/19', 'rephased': "Men's Pond works rephased"}[event]
+        ax.text(xx, yy + 0.22, short, ha='center', va='top', fontsize=7.5, color=color)
+    handles = [plt.Line2D([], [], marker=m, ls='none', markerfacecolor=f, markeredgecolor=e, markeredgewidth=1.6,
+                          markersize=9, label=l) for m, f, e, l in CWP_LIST_STYLE.values()]
+    handles += [plt.Line2D([], [], marker=m, ls='none', color=c, markersize=12 if m == '*' else 9, label=l)
+                for m, c, l in CWP_EVENT_STYLE.values() if l]
+    handles += [plt.Line2D([], [], color='#9ecae1', lw=1.5,
+                           label='Same item in several lists; % = change in a single item\'s estimate'),
+                plt.matplotlib.patches.Patch(facecolor='#d9d9d9', hatch='///', edgecolor='#bdbdbd',
+                                             label='No item list found for that year')]
+    ax.legend(handles=handles, loc='upper center', bbox_to_anchor=(0.45, -0.035), ncol=3, fontsize=9, frameon=False)
+    ax.set_xticks(range(len(years)), years)
+    ax.xaxis.tick_top()
+    ax.set_xlim(-0.6, len(years) - 0.4)
+    ax.set_ylim(y + 0.6, -1.0)
+    ax.set_yticks([])
+    for spine in ('left', 'right', 'bottom'):
+        ax.spines[spine].set_visible(False)
+    ax.grid(axis='x', color='#f0f0f0', zorder=0)
+    ax.set_title('Cyclical Works Programme: swimming buildings and ponds, item by item (£k = list estimate)',
+                 fontsize=14, fontweight='bold', pad=34)
+    fig.text(0.01, 0.005, FINANCE_NOTE + ' Lists: finance/cwp.csv (bids 2015/16–2017/18, approved lists 2018/19 and '
+             '2020/21, 2021/22 deferred/reserve, 2026/27 project list); forecasts and events: finance/cwp-events.csv.\n'
+             'Lists are plans for the year shown: the papers rarely say when an item was done. 2014/15 and 2019/20 '
+             'lists were not found; 2022/23–2024/25 only have totals. Items are matched across years by name '
+             '(CWP_TRACKS in city-chart.py).', fontsize=8, va='bottom')
+    fig.tight_layout(rect=(0.12, 0.07, 1, 1))
+    return fig
+
+
 # --- City contribution (--chart contribution) -------------------------------------------------
 
 HH_SCOPE = 'Hampstead Heath charity'
@@ -1653,6 +1847,8 @@ def main() -> None:
         fig = draw_endowment(read_rows(FINANCE_DIR / 'endowment-history.csv'), figsize)
     elif args.chart == 'dams':
         fig = draw_dams(read_rows(FINANCE_DIR / 'dams-project.csv'), figsize)
+    elif args.chart == 'cwp-timeline':
+        fig = draw_cwp_timeline(read_rows(FINANCE_DIR / 'cwp.csv'), read_rows(FINANCE_DIR / 'cwp-events.csv'), figsize)
     elif args.chart == 'contribution':
         fig = draw_contribution(read_rows(FINANCE_DIR / 'city-contribution.csv'), figsize)
     elif args.chart == 'maintenance':

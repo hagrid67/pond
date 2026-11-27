@@ -137,3 +137,16 @@ def test_load_march_index_reads_ons_march_values() -> None:
     rpi = city_chart.load_march_index('rpi')
     assert rpi[2014] == 254.8 and rpi[2026] == 411.4
     assert city_chart.load_march_index('cpih')[2014] == 99.3
+
+
+def test_cwp_timeline_tracks_items_across_lists() -> None:
+    assert city_chart.cwp_track('Parliament Hill Fields - FIRE ALARM REPLACEMENT LIDO INFORMATION CENTRE') == (
+        'Lido', 'Lido info centre fire alarm')
+    assert city_chart.cwp_track('Kenwood - Kenwood Yard - DRAINAGE OVERHAUL') is None
+    tracked, _, events, list_years = city_chart.cwp_timeline_series(
+        city_chart.read_rows(city_chart.FINANCE_DIR / 'cwp.csv'),
+        city_chart.read_rows(city_chart.FINANCE_DIR / 'cwp-events.csv'))
+    fabric = tracked[('Lido', 'Lido fabric repairs')]
+    assert [fabric[y][0][1] for y in ('2015/16', '2017/18', '2018/19', '2025/26')] == [100000, 60000, 120000, 36000]
+    assert '2019/20' not in list_years and '2022/23' not in list_years
+    assert any(e[1] == 'Jetty & decking' and e[2] == 'completed' for e in events)

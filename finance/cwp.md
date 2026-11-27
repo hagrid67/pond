@@ -11,13 +11,26 @@ data is in [`cwp.csv`](cwp.csv), extracted with
 
 | List | Committee | Status | Total |
 | --- | --- | --- | ---: |
+| 2015/16 provisional Additional Works Programme | Apr 2014 (2014-0414/14 appendix) | **Bid**, before prioritisation | £1,261,800 |
+| 2016/17 provisional AWP | Jul 2015 late paper (image, OCR) | **Bid** | £614,500 |
+| 2017/18 CWP bid list | Jul 2016 (2016-0718/11 appendix A) | **Bid**; the approved 2017/18 programme was £1m, 63 projects | £1,050,600 |
+| 2018/19 "Actual List" | Jul 2017 (2017-0717/15 appendix A) | **Planned** for 2018/19 (approx. £1.68m, Sept 2017 minutes) | £1,675,300 |
 | 2020/21 "Actual List" | Sept 2019 (bid for 2020/21) | **Planned** for 2020/21. Some items reappear later (below), so not all were done. | £778,200 |
 | 2021/22 deferred list | Feb 2021 ("CWP 2021/22 Updated Bid Report", Appendix A) | **Not funded** in 2021/22: deferred to later bids after Covid savings cut the Open Spaces bid from £1.60m to £0.43m | £187,300 |
 | 2021/22 reserve list | Feb 2021 (same appendix) | **Not funded**; a reserve list. It covers more than the Heath, which is why Misc is £1.6m | £2,008,000 |
 | 2026/27 project list | Feb 2026 (Appendix 3 to the 2026/27 Revenue & Capital Budgets) | **Planned** for April 2026 – March 2027, so **underway now** (Nov 2026). Year 3 of the City Surveyor's five-year programme. | £1,510,000 |
 
 - **Not actual spend:** none of these lists record what was actually spent.
-- **Lists for 2022/23 to 2025/26:** none were found in the committee papers.
+- **Lists for 2014/15, 2019/20 and 2022/23 to 2025/26:** none were found in the
+  committee papers.
+- **Timeline chart:** `--chart cwp-timeline` (`charts/cwp-timeline.png`) follows the
+  swimming and pond items across all these lists. It marks:
+  - when each item is introduced and its list status (bid, approved, deferred,
+    reserve, forecast, planned);
+  - % changes in estimates;
+  - years with no list;
+  - reported starts, completions, slippage and outturn spend from
+    [cwp-events.csv](cwp-events.csv).
 - **Five-year programme:** from 2024/25 the CWP is a rolling five-year programme
   ("City Estate CWP"). The May 2025 "Year 1 Overview" (July 2025 papers,
   `2025-0716/06-s221055`, mostly charts read by OCR) gives:
