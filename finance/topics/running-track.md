@@ -18,10 +18,31 @@ Raw evidence: [running-track.csv](running-track.csv); curated figures in [key-fi
   - slot drains £8k a year.
 - **Depreciation:** the 2024/25 accounts add depreciation for the new surface
   (£162k earlier than planned).
-- **Fees:**
-  - Adult season ticket £60 / concession £30, frozen at 2013 levels in 2014/15.
-  - Weekday full-day meeting hire £263.50 (2020/21) → £317 (2025/26).
-  - Adult day ticket about £4.50–£5.30.
+- **Fees** (series in [fees.csv](fees.csv)):
+
+  | Year | Adult 12-month season ticket | Adult day / 1-hour session ticket |
+  | --- | ---: | ---: |
+  | 2013/14 | £60.00 | |
+  | 2014/15 | £60.00 (frozen) | |
+  | 2015/16 | £62.00 | £3.50 |
+  | 2016/17 | £72.00 | £3.50 |
+  | 2017/18 | £73.00 | £4.00 |
+  | 2018/19 | £75.00 | £4.00 |
+  | 2019/20 | £77.00 | £4.50 |
+  | 2020/21 | £79.00 | £4.50 |
+  | 2021/22 | £80.02 | £4.55 |
+  | 2022/23 | £83.95 | £4.80 |
+  | 2023/24 | £88.15 | £5.04 |
+  | 2024/25 | £92.60 | £5.30 |
+  | 2025/26 | £95.10 | £5.40 |
+  | **2026/27** | **£150.00** | |
+  | **2027/28** | **£200.00** (planned) | |
+
+  - **Season ticket rise:** the 2026/27 decision raises the season ticket "above the
+    rate of inflation to ensure better alignment between season and individual
+    ticket prices", to £150, then £200 in 2027/28 (`2026-27-fees-roat-s232286.pdf`
+    p3). Session tickets and club/school hire rise with inflation.
+  - **Meeting hire:** weekday full-day meeting hire £244 (2017/18) → £317 (2025/26).
 - **Pavilion and track equipment (CWP):** £133k (2015/16 bid), £160k (2017/18 bid,
   including the £120k pavilion roof), £81k (2018/19), £35k (2020/21) and £154k
   (2026/27).

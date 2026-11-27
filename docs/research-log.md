@@ -395,6 +395,21 @@ the CSVs under [finance/](../finance/README.md).
   by facility. Fees (tennis, pitches, track) and CWP building items can be compared
   and charted. Details: [finance/topics/README.md](../finance/topics/README.md).
 
+### Fee tables 2016/17–2019/20
+
+> OK extract the image-based fee tables.
+
+- **Not images after all:** the 2016/17–2019/20 schedules have extractable text;
+  they had been missed because their row labels differ ("Court Hourly Charge",
+  "Reserved match pitch - Parliament Hill, weekends", "Day Ticket - Adults").
+- **`finance/topics/fees.csv`:** 60 verified points.
+  - Tennis adult court hour: £6.50 (2013/14) → £11.10 (2025/26).
+  - Parliament Hill reserved pitch: £92.50 → £126.
+  - Track session ticket: £3.50 (2015/16) → £5.40.
+  - Track meeting hire: £244 → £317.
+  - Track adult season ticket: £60 → £95.10, then £150 in 2026/27 and £200
+    planned for 2027/28.
+
 ### This log
 
 > If you haven't already, please record the my prompts / queries and your textual

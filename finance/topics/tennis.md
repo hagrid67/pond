@@ -6,8 +6,13 @@ Raw evidence: [tennis.csv](tennis.csv); curated figures in [key-figures.csv](key
 
 | Year | Adult court, per hour |
 | --- | ---: |
+| 2013/14 | £6.50 |
 | 2014/15 | £6.50 |
 | 2015/16 | £7.00 |
+| 2016/17 | £8.00 |
+| 2017/18 | £8.50 |
+| 2018/19 | £9.00 |
+| 2019/20 | £9.00 |
 | 2020/21 | £9.25 |
 | 2021/22 | £9.37 |
 | 2022/23 | £9.80 |
@@ -15,8 +20,9 @@ Raw evidence: [tennis.csv](tennis.csv); curated figures in [key-figures.csv](key
 | 2024/25 | £10.80 |
 | 2025/26 | £11.10 |
 
-- **Fee gap:** the fee tables for 2016/17–2019/20 weren't read; they are images in
-  `col-pdfs/` root PDFs.
+- **Fee series:** complete for 2013/14–2025/26 (`tennis_adult_court_hour` in
+  [fees.csv](fees.csv)). The fee rose 71%, with the steepest rises in 2016/17
+  (+14%) and 2017/18 (+6%).
 - **Other fees:** an annual registration fee (£35.70 in 2025/26) and coaching
   courses (£65.50–£108).
 - **Capital:** courts 1–4 resurfacing was bid at £100,000 (AWP 2016/17), with a

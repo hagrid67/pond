@@ -6,8 +6,13 @@ Raw evidence: [sports-clubs.csv](sports-clubs.csv); curated figures in [key-figu
 
   | Year | Fee |
   | --- | ---: |
+  | 2013/14 | £92.50 |
   | 2014/15 | £95.00 |
   | 2015/16 | £98.00 |
+  | 2016/17 | £98.00 (weekends) |
+  | 2017/18 | £99.00 |
+  | 2018/19 | £102.00 |
+  | 2019/20 | £105.00 |
   | 2020/21 | £105.00 |
   | 2021/22 | £106.36 |
   | 2022/23 | £111.55 |
@@ -32,4 +37,5 @@ Raw evidence: [sports-clubs.csv](sports-clubs.csv); curated figures in [key-figu
   for tree planting (HHCC, Nov 2020). There is no money attached; the same goes for
   the clubs themselves.
 - **Not found:** total pitch-hire income and club numbers.
-- **Charting:** the pitch fee series can be charted (with gaps 2016/17–2019/20).
+- **Charting:** the pitch fee series is complete for 2013/14–2025/26
+  (`pitch_parliament_hill_reserved_match` in [fees.csv](fees.csv)).

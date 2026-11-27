@@ -1,0 +1,60 @@
+series,fiscal_year,value_gbp,figure,note,source,page
+pitch_parliament_hill_reserved_match,2013/14,92.50,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2013-14-fees-appendix-s12879.pdf,1
+pitch_parliament_hill_reserved_match,2014/15,95.00,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2014-0127/09-s30960-fees-and-charges-appendix-3.pdf,1
+pitch_parliament_hill_reserved_match,2015/16,98.00,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2014-1124/09-s43964-appendix-1-fees-and-charges-2014-2015-final.pdf,1
+pitch_parliament_hill_reserved_match,2016/17,98.00,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2015-1123/15-s57280-appendix-1-fees-and-charges-2016-2017-draft-09112015-final.pdf,1
+pitch_parliament_hill_reserved_match,2017/18,99.00,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2016-1121/05-s71487-5-appendix-1-fees-and-charges-2017-2018.pdf,2
+pitch_parliament_hill_reserved_match,2018/19,102.00,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2017-1115/05-s86980-appendix-1-fees-and-charges-2018-2019-hh-hw-qp.pdf,2
+pitch_parliament_hill_reserved_match,2019/20,105.00,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2019-1113/07-s124631-appendix-1-fees-charges-hh-hw-qp-all-charges-2-6.pdf,4
+pitch_parliament_hill_reserved_match,2020/21,105.00,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2019-1113/07-s124631-appendix-1-fees-charges-hh-hw-qp-all-charges-2-6.pdf,4
+pitch_parliament_hill_reserved_match,2021/22,106.36,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2021-0224/08-s148045-appendix-1-proposed-fees-charges.pdf,5
+pitch_parliament_hill_reserved_match,2022/23,111.55,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2022-0209/12-s166058-appendix-1-proposed-fees-charges.pdf,5
+pitch_parliament_hill_reserved_match,2023/24,117.13,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2023-0208/09-s181726-appendix-1-proposed-fees-charges-2023-24-hampstead-heath.pdf,3
+pitch_parliament_hill_reserved_match,2024/25,123.00,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2025-0204/08-s214648-fees-and-charges-heath-appendix-1-and-2-1.pdf,2
+pitch_parliament_hill_reserved_match,2025/26,126.00,schedule,"Reserved match pitch, Parliament Hill (weekends from 2016/17), adult",2025-0204/08-s214648-fees-and-charges-heath-appendix-1-and-2-1.pdf,2
+tennis_adult_court_hour,2013/14,6.50,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2013-14-fees-appendix-s12879.pdf,3
+tennis_adult_court_hour,2014/15,6.50,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2014-0127/09-s30960-fees-and-charges-appendix-3.pdf,3
+tennis_adult_court_hour,2015/16,7.00,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2014-1124/09-s43964-appendix-1-fees-and-charges-2014-2015-final.pdf,3
+tennis_adult_court_hour,2016/17,8.00,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2018-1128/12-s105794-appendix-1-fees-and-charges-2019-2020-hh-hw-qp.pdf,9
+tennis_adult_court_hour,2017/18,8.50,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2018-1128/12-s105794-appendix-1-fees-and-charges-2019-2020-hh-hw-qp.pdf,9
+tennis_adult_court_hour,2018/19,9.00,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2018-1128/12-s105794-appendix-1-fees-and-charges-2019-2020-hh-hw-qp.pdf,9
+tennis_adult_court_hour,2019/20,9.00,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2018-1128/12-s105794-appendix-1-fees-and-charges-2019-2020-hh-hw-qp.pdf,9
+tennis_adult_court_hour,2020/21,9.25,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2021-0224/08-s148045-appendix-1-proposed-fees-charges.pdf,9
+tennis_adult_court_hour,2021/22,9.37,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2021-0224/08-s148045-appendix-1-proposed-fees-charges.pdf,9
+tennis_adult_court_hour,2022/23,9.80,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2022-0209/12-s166058-appendix-1-proposed-fees-charges.pdf,7
+tennis_adult_court_hour,2023/24,10.29,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2023-0208/09-s181726-appendix-1-proposed-fees-charges-2023-24-hampstead-heath.pdf,5
+tennis_adult_court_hour,2024/25,10.80,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2025-0204/08-s214648-fees-and-charges-heath-appendix-1-and-2-1.pdf,2
+tennis_adult_court_hour,2025/26,11.10,schedule,"Tennis court hire, adult, per hour (Parliament Hill; from 2019 shared with Queen's Park)",2025-0204/08-s214648-fees-and-charges-heath-appendix-1-and-2-1.pdf,2
+track_meeting_full_day_weekday,2017/18,244.00,schedule,"Athletics track meeting, full day, Mon–Fri",2016-1121/05-s71487-5-appendix-1-fees-and-charges-2017-2018.pdf,2
+track_meeting_full_day_weekday,2018/19,250.00,schedule,"Athletics track meeting, full day, Mon–Fri",2017-1115/05-s86980-appendix-1-fees-and-charges-2018-2019-hh-hw-qp.pdf,2
+track_meeting_full_day_weekday,2019/20,257.00,schedule,"Athletics track meeting, full day, Mon–Fri",2018-1128/12-s105794-appendix-1-fees-and-charges-2019-2020-hh-hw-qp.pdf,3
+track_meeting_full_day_weekday,2020/21,263.50,schedule,"Athletics track meeting, full day, Mon–Fri",2021-0224/08-s148045-appendix-1-proposed-fees-charges.pdf,4
+track_meeting_full_day_weekday,2021/22,266.92,schedule,"Athletics track meeting, full day, Mon–Fri",2021-0224/08-s148045-appendix-1-proposed-fees-charges.pdf,4
+track_meeting_full_day_weekday,2024/25,309.00,schedule,"Athletics track meeting, full day, Mon–Fri",2025-0204/08-s214648-fees-and-charges-heath-appendix-1-and-2-1.pdf,2
+track_meeting_full_day_weekday,2025/26,317.00,schedule,"Athletics track meeting, full day, Mon–Fri",2025-0204/08-s214648-fees-and-charges-heath-appendix-1-and-2-1.pdf,2
+track_season_adult,2013/14,60.00,schedule,"Athletics track 12-month season ticket, adult (full rate)",2013-14-fees-appendix-s12879.pdf,1
+track_season_adult,2014/15,60.00,schedule,"Athletics track 12-month season ticket, adult (full rate)",2015-1123/15-s57280-appendix-1-fees-and-charges-2016-2017-draft-09112015-final.pdf,1
+track_season_adult,2015/16,62.00,schedule,"Athletics track 12-month season ticket, adult (full rate)",2015-1123/15-s57280-appendix-1-fees-and-charges-2016-2017-draft-09112015-final.pdf,1
+track_season_adult,2016/17,72.00,schedule,"Athletics track 12-month season ticket, adult (full rate)",2015-1123/15-s57280-appendix-1-fees-and-charges-2016-2017-draft-09112015-final.pdf,1
+track_season_adult,2017/18,73.00,schedule,"Athletics track 12-month season ticket, adult (full rate)",2016-1121/05-s71487-5-appendix-1-fees-and-charges-2017-2018.pdf,2
+track_season_adult,2018/19,75.00,schedule,"Athletics track 12-month season ticket, adult (full rate)",2017-1115/05-s86980-appendix-1-fees-and-charges-2018-2019-hh-hw-qp.pdf,2
+track_season_adult,2019/20,77.00,schedule,"Athletics track 12-month season ticket, adult (full rate)",2019-1113/07-s124631-appendix-1-fees-charges-hh-hw-qp-all-charges-2-6.pdf,3
+track_season_adult,2020/21,79.00,schedule,"Athletics track 12-month season ticket, adult (full rate)",2019-1113/07-s124631-appendix-1-fees-charges-hh-hw-qp-all-charges-2-6.pdf,3
+track_season_adult,2021/22,80.02,schedule,"Athletics track 12-month season ticket, adult (full rate)",2021-0224/08-s148045-appendix-1-proposed-fees-charges.pdf,4
+track_season_adult,2022/23,83.95,schedule,"Athletics track 12-month season ticket, adult (full rate)",2022-0209/12-s166058-appendix-1-proposed-fees-charges.pdf,4
+track_season_adult,2023/24,88.15,schedule,"Athletics track 12-month season ticket, adult (full rate)",2023-0208/09-s181726-appendix-1-proposed-fees-charges-2023-24-hampstead-heath.pdf,2
+track_season_adult,2024/25,92.60,schedule,"Athletics track 12-month season ticket, adult (full rate)",2025-0204/08-s214648-fees-and-charges-heath-appendix-1-and-2-1.pdf,2
+track_season_adult,2025/26,95.10,schedule,"Athletics track 12-month season ticket, adult (full rate)",2025-0204/08-s214648-fees-and-charges-heath-appendix-1-and-2-1.pdf,2
+track_season_adult,2026/27,150.00,decision,Report of Action Taken: adult 12-month track season ticket 'rising to £150 in 2026–27',2026-27-fees-roat-s232286.pdf,3
+track_season_adult,2027/28,200.00,planned,Planned: 'then to £200 in 2027-28',2026-27-fees-roat-s232286.pdf,3
+track_session_adult,2015/16,3.50,schedule,"Athletics track day ticket, adult; 1-hour session ticket from 2021/22",2016-1121/05-s71487-5-appendix-1-fees-and-charges-2017-2018.pdf,2
+track_session_adult,2016/17,3.50,schedule,"Athletics track day ticket, adult; 1-hour session ticket from 2021/22",2016-1121/05-s71487-5-appendix-1-fees-and-charges-2017-2018.pdf,2
+track_session_adult,2017/18,4.00,schedule,"Athletics track day ticket, adult; 1-hour session ticket from 2021/22",2016-1121/05-s71487-5-appendix-1-fees-and-charges-2017-2018.pdf,2
+track_session_adult,2018/19,4.00,schedule,"Athletics track day ticket, adult; 1-hour session ticket from 2021/22",2017-1115/05-s86980-appendix-1-fees-and-charges-2018-2019-hh-hw-qp.pdf,2
+track_session_adult,2019/20,4.50,schedule,"Athletics track day ticket, adult; 1-hour session ticket from 2021/22",2019-1113/07-s124631-appendix-1-fees-charges-hh-hw-qp-all-charges-2-6.pdf,3
+track_session_adult,2020/21,4.50,schedule,"Athletics track day ticket, adult; 1-hour session ticket from 2021/22",2019-1113/07-s124631-appendix-1-fees-charges-hh-hw-qp-all-charges-2-6.pdf,3
+track_session_adult,2021/22,4.55,schedule,"Athletics track day ticket, adult; 1-hour session ticket from 2021/22",2021-0224/08-s148045-appendix-1-proposed-fees-charges.pdf,4
+track_session_adult,2022/23,4.80,schedule,"Athletics track day ticket, adult; 1-hour session ticket from 2021/22",2023-0208/09-s181726-appendix-1-proposed-fees-charges-2023-24-hampstead-heath.pdf,2
+track_session_adult,2023/24,5.04,schedule,"Athletics track day ticket, adult; 1-hour session ticket from 2021/22",2023-0208/09-s181726-appendix-1-proposed-fees-charges-2023-24-hampstead-heath.pdf,2
+track_session_adult,2024/25,5.30,schedule,"Athletics track day ticket, adult; 1-hour session ticket from 2021/22",2025-0204/08-s214648-fees-and-charges-heath-appendix-1-and-2-1.pdf,2
+track_session_adult,2025/26,5.40,schedule,"Athletics track day ticket, adult; 1-hour session ticket from 2021/22",2025-0204/08-s214648-fees-and-charges-heath-appendix-1-and-2-1.pdf,2
