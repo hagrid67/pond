@@ -83,3 +83,20 @@ def test_official_historical_lido_fees_and_provenance() -> None:
         else:
             assert row['status'] == 'proposed'
 
+
+
+def test_activity_series_estimate_2026_from_general_rise() -> None:
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location(
+        'price_chart', Path(__file__).resolve().parents[1] / 'scripts' / 'price-chart.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    tennis = module.load_activity_series('topic', 'tennis_adult_court_hour')
+    row = tennis[tennis['year'] == 2026].iloc[0]
+    assert row['status'] == 'estimate' and row['price'] == round(11.10 * 1.045, 2)
+    track = module.load_activity_series('topic', 'track_season_adult')
+    assert track.loc[track['year'] == 2026, 'price'].iloc[0] == 150.0
+    assert track.loc[track['year'] == 2027, 'status'].iloc[0] == 'proposed'
+    angling = module.load_activity_series('angling', 'permit_fee_gbp')
+    assert list(angling['price'].tail(2)) == [30.0, 50.0]

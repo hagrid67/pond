@@ -410,6 +410,32 @@ the CSVs under [finance/](../finance/README.md).
   - Track adult season ticket: £60 → £95.10, then £150 in 2026/27 and £200
     planned for 2027/28.
 
+### Fee trajectories across activities
+
+> Provide a fee trajectory chart … to plot the various track fees (under PAYG),
+> across the sporting activities, including swimming. Include RPI rebased to … the
+> adult full price PAYG pond ticket. Include a second axes for the available season
+> tickets … RPI rebased to the pond adult season ticket … track hire fees … on the
+> season ticket axes … Run the plot from 2012 to the present … I'm expecting to find
+> above inflation ticket price rises for some of the other activities in 26/27
+> whereas I think for swimming they only appear in 27/28.
+
+- **Chart:** `price-chart.py --activities` → `charts/activity_fees_from_2012.png`.
+  Pond and Lido data are verified from 2011, so 2012 is fine (ponds 2019 is an
+  assumption).
+- **Above-inflation rises in 2026/27 (non-swimming):** the general rise was 4.5%.
+  The exceptions are:
+  - track adult season ticket £95.10 → £150 (+58%), then £200 in 2027/28;
+  - angling permit £12 → £30 (+150%), then £50.
+  - The sauna rose from £5 to £7; it isn't charted.
+- **Swimming:** in line with inflation in 2026/27 (ponds £4.80 → £5.00, season
+  £150.50 → £157). The above-inflation rises are proposed for 2027/28 onwards: ponds
+  PAYG +25% then +20%; season +65% then +39%.
+- **Estimates:** tennis, pitch and track session/hire 2026/27 values are estimates
+  (+4.5%), because the 2026/27 fee table is not public.
+- **Against RPI:** pond PAYG was below RPI until the 2020 doubling. Track, tennis
+  and the Lido ran above RPI throughout.
+
 ### This log
 
 > If you haven't already, please record the my prompts / queries and your textual

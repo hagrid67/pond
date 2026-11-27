@@ -48,6 +48,18 @@ CLI options control the chart start year and inflation display:
   - `lido_fees_from_2011_rpi_2020.png`
   - `ponds_fees_from_2011_geometric_rpi_2020.png`
   - `lido_fees_from_2011_geometric_rpi_2020.png`
+- `--activities`: plot fees across Heath activities as `charts/activity_fees_from_2012.png`
+  (default start 2012), in two panels:
+  - **Pay-as-you-go and session prices:** ponds, Lido peak and off-peak, track
+    session, tennis court hour. RPI is rebased to the ponds adult PAYG price.
+  - **Season tickets and hire charges:** ponds, Lido and track 12-month season;
+    angling permit; Parliament Hill pitch hire; track meeting hire. RPI is rebased
+    to the ponds adult season ticket.
+  - **Data:** `finance/topics/fees.csv` and `finance/angling.csv` supply the
+    non-swimming fees.
+  - **2026/27 estimates:** tennis, pitch and track session/hire values are
+    2025/26 + 4.5% (the general 2026/27 rise), shown with hollow markers.
+  - **Labels:** rises over 10% are labelled.
 - `--upload`: upload the newly generated chart(s) to Google Drive
   (`SwimForum-2026/charts`).
 - `--figsize WIDTH,HEIGHT`: override the matplotlib figure size in inches (for

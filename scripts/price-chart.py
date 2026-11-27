@@ -9,6 +9,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 DEFAULT_START_YEAR = 2011
+ACTIVITIES_START_YEAR = 2012
+# 2026/27: 'the majority of fees and charges were increased by 4.5%' (Report of Action Taken, May 2026).
+GENERAL_RISE_2026 = 0.045
 FORECAST_END_YEAR = 2029
 POND_PRICE_COLUMNS = (
     'adult_payg_gbp',
@@ -67,9 +70,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help='Plot a single combined dual-axis chart instead of separate sub-charts.',
     )
     parser.add_argument(
+        '--activities',
+        action='store_true',
+        help=(
+            'Plot fees across Heath activities (swimming, athletics track, tennis, pitches, angling): '
+            'PAYG/session prices on one axes and season tickets and hire charges on another, '
+            'each with RPI rebased to the pond adult ticket. Default start year 2012.'
+        ),
+    )
+    parser.add_argument(
         '--start-year',
         type=int,
-        default=DEFAULT_START_YEAR,
+        default=None,
         help=f'Start year for the chart (default: {DEFAULT_START_YEAR}).',
     )
     parser.add_argument(
@@ -1122,6 +1134,153 @@ def generate_chart(
     return output_path
 
 
+# --- Fees across activities (--activities) ----------------------------------------------------
+
+# (label, source, column/series, colour, linestyle) for each axes. Sources: 'ponds'/'lido' read
+# prices/*.csv by calendar year of the April change; 'topic' reads finance/topics/fees.csv and
+# 'angling' finance/angling.csv by financial year.
+ACTIVITY_PAYG_SERIES = (
+    ('Ponds adult PAYG', 'ponds', 'adult_payg_gbp', '#1f77b4', '-'),
+    ('Lido adult peak PAYG', 'lido', 'adult_peak_payg_gbp', '#17becf', '-'),
+    ('Lido adult off-peak PAYG', 'lido', 'adult_offpeak_payg_gbp', '#17becf', '--'),
+    ('Track adult day / 1-hour session', 'topic', 'track_session_adult', '#d62728', '-'),
+    ('Tennis adult court, per hour', 'topic', 'tennis_adult_court_hour', '#ff7f0e', '-'),
+)
+ACTIVITY_SEASON_SERIES = (
+    ('Ponds adult 12-month season', 'ponds', 'adult_season_12m_gbp', '#1f77b4', '-'),
+    ('Lido adult 12-month season', 'lido', 'adult_season_12m_gbp', '#17becf', '-'),
+    ('Track adult 12-month season', 'topic', 'track_season_adult', '#d62728', '-'),
+    ('Angling season permit', 'angling', 'permit_fee_gbp', '#8c564b', '-'),
+    ('Pitch hire: Parliament Hill reserved match (adult)', 'topic', 'pitch_parliament_hill_reserved_match',
+     '#2ca02c', '-'),
+    ('Track hire: meeting, full day Mon–Fri', 'topic', 'track_meeting_full_day_weekday', '#e377c2', '-.'),
+)
+ESTIMATE_SERIES = {'tennis_adult_court_hour', 'pitch_parliament_hill_reserved_match', 'track_session_adult',
+                   'track_meeting_full_day_weekday'}
+
+
+def load_activity_series(source: str, column: str) -> pd.DataFrame:
+    """Return year (April of the change), price and status ('actual', 'estimate', 'proposed')."""
+    if source in ('ponds', 'lido'):
+        df = pd.read_csv(repo_root / 'prices' / ('pond-fees.csv' if source == 'ponds' else 'lido-fees.csv'))
+        out = pd.DataFrame({'year': df['year'], 'price': df[column],
+                            'status': ['proposed' if st == 'proposed' else 'actual' for st in df['status']]})
+        return out.dropna(subset=['price'])
+    if source == 'angling':
+        df = pd.read_csv(repo_root / 'finance' / 'angling.csv')
+        df = df[df['measure'] == column]
+        out = pd.DataFrame({'year': df['fiscal_year'].str[:4].astype(int), 'price': df['value'].astype(float),
+                            'status': 'actual'})
+        planned = pd.DataFrame({'year': [2027], 'price': [50.0], 'status': ['proposed']})
+        return pd.concat([out, planned], ignore_index=True).sort_values('year')
+    df = pd.read_csv(repo_root / 'finance' / 'topics' / 'fees.csv')
+    df = df[df['series'] == column]
+    out = pd.DataFrame({'year': df['fiscal_year'].str[:4].astype(int), 'price': df['value_gbp'].astype(float),
+                        'status': ['proposed' if f == 'planned' else 'actual' for f in df['figure']]})
+    if column in ESTIMATE_SERIES and 2026 not in set(out['year']):
+        last = out.loc[out['year'] == 2025, 'price']
+        if not last.empty:
+            estimate = round(float(last.iloc[0]) * (1 + GENERAL_RISE_2026), 2)
+            out = pd.concat([out, pd.DataFrame({'year': [2026], 'price': [estimate], 'status': ['estimate']})])
+    return out.sort_values('year').reset_index(drop=True)
+
+
+def rebased_index_line(index_monthly: pd.Series, start_year: int, base_price: float):
+    """Monthly index from April start_year rebased to base_price, plus a constant-rate forecast to April 2029."""
+    base_date = pd.Timestamp(year=start_year, month=4, day=1)
+    hist = index_monthly[index_monthly.index >= base_date]
+    hist = hist / float(index_monthly.loc[base_date]) * base_price
+    rate = compute_latest_annual_rate(index_monthly)
+    last = hist.index.max()
+    months = pd.date_range(last, pd.Timestamp(year=FORECAST_END_YEAR, month=4, day=1), freq='MS')
+    forecast = pd.Series([float(hist.iloc[-1]) * (1 + rate) ** (i / 12.0) for i in range(len(months))], index=months)
+    return hist, forecast, rate
+
+
+def plot_activity_axes(ax: plt.Axes, series_spec, start_year: int, min_pct: float = 10.0) -> None:
+    for label, source, column, color, style in series_spec:
+        data = load_activity_series(source, column)
+        data = data[data['year'] >= start_year]
+        if data.empty:
+            continue
+        xs = list(data['year']) + [int(data['year'].iloc[-1]) + 1]
+        ys = list(data['price']) + [float(data['price'].iloc[-1])]
+        known = data['status'] == 'actual'
+        last_actual = int(data.loc[known, 'year'].max()) if known.any() else int(data['year'].iloc[0])
+        split = xs.index(last_actual) + 1
+        ax.step(xs[:split + 1], ys[:split + 1], where='post', color=color, ls=style, lw=2.2, label=label)
+        if split + 1 < len(xs):
+            ax.step(xs[split:], ys[split:], where='post', color=color, ls=':', lw=2.2, alpha=0.8)
+        for _, row in data.iterrows():
+            hollow = row['status'] != 'actual'
+            ax.plot(row['year'], row['price'], 'o', ms=5.5, color=color,
+                    markerfacecolor='white' if hollow else color, markeredgewidth=1.5, zorder=5)
+        prices = list(data['price'])
+        years = list(data['year'])
+        for i in range(1, len(prices)):
+            pct = (prices[i] / prices[i - 1] - 1) * 100
+            if pct > min_pct:
+                ax.annotate(f'+{pct:.0f}%', (years[i], prices[i]), xytext=(4, 4), textcoords='offset points',
+                            fontsize=8.5, color=color, fontweight='bold')
+        estimate = data['status'].iloc[-1] == 'estimate'
+        ax.annotate(f'£{prices[-1]:,.2f}', (xs[-1], ys[-1]), xytext=(4, -9 if estimate else 0),
+                    textcoords='offset points', fontsize=8.5, color=color, va='center')
+
+
+def add_rpi_line(ax: plt.Axes, start_year: int, base_price: float, base_label: str) -> None:
+    rpi = load_monthly_index(repo_root / 'inflation' / 'rpi.csv')
+    hist, forecast, rate = rebased_index_line(rpi, start_year, base_price)
+    ax.plot(month_timestamps_to_x(hist.index), hist.values, color='#7f7f7f', lw=1.6, alpha=0.8,
+            label=f'RPI, rebased to {base_label} (£{base_price:.2f}) in April {start_year}')
+    ax.plot(month_timestamps_to_x(forecast.index), forecast.values, color='#7f7f7f', lw=1.6, ls=':', alpha=0.8,
+            label=f'RPI forecast ({rate * 100:+.1f}%/yr, latest 12 months)')
+
+
+def generate_activities_chart(start_year: int, filename: str | None, figsize: tuple[float, float] | None) -> Path:
+    fig, (ax_payg, ax_season) = plt.subplots(2, 1, figsize=figsize or (14, 14), sharex=True)
+    for ax, spec, base_label, base_source in (
+            (ax_payg, ACTIVITY_PAYG_SERIES, 'ponds adult PAYG', 'adult_payg_gbp'),
+            (ax_season, ACTIVITY_SEASON_SERIES, 'ponds adult 12-month season', 'adult_season_12m_gbp')):
+        ponds = load_activity_series('ponds', base_source)
+        base_price = float(ponds.loc[ponds['year'] == start_year, 'price'].iloc[0])
+        add_rpi_line(ax, start_year, base_price, base_label)
+        plot_activity_axes(ax, spec, start_year)
+        ax.axvline(2026, color='#bbbbbb', lw=1, ls='--', zorder=0)
+        ax.grid(alpha=0.3)
+        ax.set_ylim(bottom=0)
+        ax.tick_params(axis='y', right=True, labelright=True)
+        ax.tick_params(axis='x', labelbottom=True)
+        ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f'£{v:,.0f}'))
+        ax.legend(loc='upper left', fontsize=9, frameon=False, handlelength=4.0)
+    ax_payg.set_title('Pay-as-you-go and session prices (adult)', loc='left', fontsize=12)
+    ax_season.set_title('Season tickets and hire charges (adult)', loc='left', fontsize=12)
+    ax_payg.text(2026.05, ax_payg.get_ylim()[1] * 0.97, '2026/27', fontsize=8.5, color='#777777', va='top')
+    ax_season.set_xlabel('Year (prices from April; 2026/27 = April 2026)')
+    years = list(range(start_year, FORECAST_END_YEAR + 1))
+    ax_season.set_xticks(years, [str(y) for y in years], rotation=45)
+    ax_season.set_xlim(start_year - 0.3, FORECAST_END_YEAR + 0.6)
+    fig.suptitle(f'Hampstead Heath fees across activities, {start_year}–2028', fontsize=15, fontweight='bold')
+    fig.text(0.01, 0.005,
+             'Sources: prices/pond-fees.csv, prices/lido-fees.csv (official schedules from 2011; ponds 2019 assumed; '
+             '2027–28 Swim Forum proposals, 2027 = linear mean);\n'
+             'finance/topics/fees.csv and finance/angling.csv (HHHWQP fee schedules); RPI: ONS CHAW.\n'
+             'Hollow markers with dotted steps: tennis, pitch, track session and track hire 2026/27 are estimates '
+             '(2025/26 + 4.5%, the general rise in the 2026/27 Report of Action Taken; its fee table is not public).\n'
+             'Other hollow markers are decided or proposed prices: track season £150 (2026/27) and £200 (2027/28 '
+             'planned), angling £30 then £50, swimming 2027–28 proposals. Labels mark rises over 10%.',
+             fontsize=8, va='bottom')
+    fig.tight_layout(rect=(0, 0.06, 1, 0.97))
+    charts_dir = repo_root / 'charts'
+    charts_dir.mkdir(exist_ok=True)
+    output_path = Path(filename) if filename else charts_dir / f'activity_fees_from_{start_year}.png'
+    if output_path.parent == Path('.'):
+        output_path = charts_dir / output_path
+    fig.savefig(output_path, dpi=150)
+    plt.close(fig)
+    print(f'Saved chart to {output_path}')
+    return output_path
+
+
 def upload_generated_charts(paths: list[Path]) -> None:
     upload_script_path = Path(__file__).resolve().parent / 'upload-charts-drive.py'
     spec = importlib.util.spec_from_file_location('upload_charts_drive', upload_script_path)
@@ -1135,7 +1294,10 @@ def upload_generated_charts(paths: list[Path]) -> None:
 def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
     generated_paths: list[Path] = []
-    if args.core:
+    if args.activities:
+        generated_paths.append(generate_activities_chart(
+            start_year=args.start_year or ACTIVITIES_START_YEAR, filename=args.filename, figsize=args.figsize))
+    elif args.core:
         for use_geometric in (False, True):
             for use_lido in (False, True):
                 generated_paths.append(
@@ -1154,7 +1316,7 @@ def main(argv: list[str] | None = None) -> None:
                     )
                 )
     else:
-        start_year = args.start_year
+        start_year = args.start_year or DEFAULT_START_YEAR
         default_base_year = args.base_year if args.base_year is not None else start_year
         rpi_base_year = args.rpi_base_year if args.rpi_base_year is not None else default_base_year
         cpih_base_year = args.cpih_base_year if args.cpih_base_year is not None else default_base_year
