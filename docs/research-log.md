@@ -338,6 +338,32 @@ the CSVs under [finance/](../finance/README.md).
 - **Details:**
   [finance/commentary.md](../finance/commentary.md#pond-aerators)
 
+### Angling
+
+> Can you collate any mentions of angling and any related income or expenditure.
+
+- **No angling income or spending figure is reported.**
+- **Fees and permits:** permits were free until 2019/20 (345, 300 and 283 issued in
+  2013/14–2015/16). A £10 fee "covering the administration" came in from 2020/21
+  (300+ permits that year). It rose with inflation to £12 (2025/26), then to £30 in
+  2026/27, with £50 to follow. Implied income is roughly £3–3.6k a year at £10–12,
+  about £9k at £30.
+- **Costs:** mentioned but never priced: tackle removal by boat, tackle bins,
+  constabulary checks, KHV disinfection, and pegs and disabled access in the Ponds
+  Project.
+- **Where:** angling is allowed at the Men's, Model Boating, Vale of Health,
+  Viaduct and Hampstead No. 2 Ponds.
+- **Timeline:**
+  - 2014: fishing banned from the Mixed Pond and restricted at the Men's Pond, after
+    the Ladies' Pond fatality report.
+  - 2017: KHV suspension.
+  - c. 2017: Men's Pond north bank closed after a swimmer was hooked.
+  - 2020: closed-season petition from HAHAS.
+  - Oct 2022: float-fishing trial on the north bank.
+  - Oct 2026: problems at both Men's Pond banks under review.
+- **Details:** [finance/angling.md](../finance/angling.md) and
+  [finance/angling.csv](../finance/angling.csv).
+
 ### This log
 
 > If you haven't already, please record the my prompts / queries and your textual

@@ -21,6 +21,7 @@ April–March.
 | `city-contribution.csv` | City's Cash / City's Estate funding of Hampstead Heath: amounts received (accounts 2016/17–2025/26), Total Net Expenditure budgets and outturns, the 2026/27 grant and its reconciliation, one-off NECR allocations, and City's Estate by-committee figures, with the exact wording and fund name each paper uses (notes in [funding-model.md](funding-model.md)) |
 | `external-grants.csv` | External grants, donations and crowdfunding (cricket boards, CIL, City Bridge Trust, ponds donations, Heath Hands, HW&QP), plus internal City funding of the athletics track for comparison (`funder_type` = `City internal`) |
 | `dams-project.csv` | Hampstead Heath Ponds Project (dam safety works under the Reservoirs Act 1975 / Flood and Water Management Act 2010, 2013–2017): approved budgets, cost estimates, spend to date, capitalised additions from the accounts and the City contribution in those years (`as_at` = month of the figure) |
+| `angling.csv` | Angling permit fees (2020/21–2026/27), permits issued, warnings and court fines from constabulary reports; notes and timeline in [angling.md](angling.md) |
 | `swim-counts.csv` | Swims per year at the Ponds and Lido, where reported (used for cost and income per swim) |
 | `swimming-maintenance.csv` | Cyclical Works Programme (CWP) items for Lido and bathing pond buildings, and maintenance cited in outturn reports |
 
