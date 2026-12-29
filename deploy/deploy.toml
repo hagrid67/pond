@@ -1,0 +1,51 @@
+# Deployment metadata, read by pi-manager (its Apps page and site checks).
+# Schema: hagrid67/pi-manager doc/apps.md. Keep in step with the files under deploy/<host>/.
+schema = 1
+
+[app]
+name = "pond"
+description = "Swimming pond bookings scrape, weather, charts and status updates (HMPA)"
+docs = "deploy/DEPLOY.md"
+
+[[site]]
+url = "https://ponds.nsupdate.info/"
+host = "gcweb1"
+
+[[site]]
+url = "https://ponds.nsupdate.info/api/health"
+host = "gcweb1"
+
+[[host]]
+name = "gcweb1"
+status = "live"
+purpose = "public site (nginx static + web API on 127.0.0.1:9000), charts, submit edge"
+dir = "deploy/gcweb1"
+user = "jdhwatson_gmail_com"
+scope = "user"
+units = ["pond-web-api.service", "pond-pondupdate-api.service", "pond-submit-edge.service",
+         "pond-submit-forward.timer", "pond-temperature-chart.timer", "pond-user-chart.timer",
+         "pond-apitest.timer"]
+nginx = ["deploy/gcweb1/nginx"]
+install = "deploy/gcweb1/install-user-units.sh"
+
+[[host]]
+name = "jwpc12"
+status = "live"
+purpose = "scheduled scrape and weather fetch, publish to gcweb1, submission ingest API"
+dir = "deploy/jwpc12"
+user = "jeremy"
+scope = "user"
+units = ["pond-scrape.timer", "pond-weather.timer", "pond-submit-ingest.service"]
+nginx = ["deploy/jwpc12/nginx"]
+install = "deploy/jwpc12/install-user-units.sh"
+
+[[host]]
+name = "jwpc19"
+status = "dev"
+purpose = "development; syncs data from jwpc12"
+dir = "deploy/jwpc19"
+user = "jeremy"
+scope = "user"
+units = ["pond-dev-sync.timer", "pond-rsync-data.timer", "pond-user-chart.timer",
+         "pond-web-api.service", "pond-apitest.timer"]
+install = "deploy/jwpc19/install-user-units.sh"
