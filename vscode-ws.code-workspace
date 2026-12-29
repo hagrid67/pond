@@ -3,14 +3,6 @@
 		{
 			"name": "pond",
 			"path": "."
-		},
-		{
-			"name": "hmpa",
-			"path": "../hmpa"
-		},
-		{
-			"name": "vibe-crowd",
-			"path": "../vibe-crowd"
 		}
 	],
 
